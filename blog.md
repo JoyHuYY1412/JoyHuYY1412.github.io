@@ -108,6 +108,31 @@ permalink: /blog/
 
 <div class="blog-entry">
   <div class="blog-entry-meta">
+    [Dec. 2026] &nbsp;·&nbsp; AI4Science · Scientific Agents · Drug Repurposing · Cell Therapy
+  </div>
+
+  <div class="blog-entry-title b-zh">
+    <a href="./robin-scientific-discovery-agent/?lang=zh">拆解 Robin（Nature 2026）：半自主科研智能体的工程取舍，以及哪些设计值得搬进细胞治疗与 AI4Bio 系统</a>
+  </div>
+  <div class="blog-entry-title b-en">
+    <a href="./robin-scientific-discovery-agent/?lang=en">Dissecting Robin (Nature 2026): Engineering Trade-Offs in Semi-Autonomous Scientific Agents and What Transfers to AI4Bio &amp; Cell Therapy</a>
+  </div>
+
+  <div class="blog-entry-desc b-zh">
+    结合 Nature 正文、Methods、公开审稿档案与 Future-House/robin 源码，用图文拆解 Robin 的三层架构、PaperQA2 双速检索纠错、零微调专家蒸馏 BTL 排序与 Finch 视觉闭环共识分析，并重点高亮对 AI4Bio 文献记忆框架与细胞治疗研发智能体可直接复用、需升级改造与不适用的三层迁移清单。
+  </div>
+  <div class="blog-entry-desc b-en">
+    A visual, code-grounded breakdown of Ghareeb et al. (Nature 2026), dissecting Robin's three-layer hybrid orchestration, two-speed PaperQA2 error buffering, zero-training BTL rubric distillation, and Finch's vision-in-the-loop consensus pipeline—with highlighted takeaways and a three-tier adoption matrix for AI4Bio and cell-therapy agents.
+  </div>
+
+  <div class="blog-links">
+    <a class="btn" href="./robin-scientific-discovery-agent/?lang=zh">中文全文</a>
+    <a class="btn" href="./robin-scientific-discovery-agent/?lang=en">English Post</a>
+  </div>
+</div>
+
+<div class="blog-entry">
+  <div class="blog-entry-meta">
     [Nov. 2026] &nbsp;·&nbsp; World Models · Embodied AI · 4D Vision · Surgical Robotics
   </div>
 
