@@ -1,0 +1,93 @@
+/* Universal Collapsible Sidebar Toggle for Blog Posts */
+.topnav-inner,
+.wrapper,
+section.blog-main {
+  transition: width 0.18s ease, max-width 0.18s ease;
+}
+
+header.blog-sidebar {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 62px;
+  left: max(224px, calc(50% - 294px));
+  z-index: 950;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #595959;
+  border: 1px solid #d5dbe3;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: left 0.18s ease, color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.sidebar-toggle:hover {
+  color: #13294B;
+  border-color: #13294B;
+  background: #f8fafc;
+}
+
+.sidebar-toggle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.18s ease;
+}
+
+/* Collapsed Full-Screen Reading Mode */
+html[data-sidebar="collapsed"] header.blog-sidebar {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-24px);
+}
+
+html[data-sidebar="collapsed"] .sidebar-toggle {
+  left: 16px;
+}
+
+html[data-sidebar="collapsed"] .sidebar-toggle svg {
+  transform: rotate(180deg);
+}
+
+html[data-sidebar="collapsed"] .topnav-inner {
+  max-width: 1200px;
+}
+
+html[data-sidebar="collapsed"] .wrapper {
+  width: 100%;
+  max-width: 1160px;
+}
+
+html[data-sidebar="collapsed"] section.blog-main {
+  float: none;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+@media print, screen and (max-width: 1040px) {
+  .sidebar-toggle {
+    display: none !important;
+  }
+  html[data-sidebar="collapsed"] .wrapper {
+    width: auto;
+    max-width: none;
+  }
+  html[data-sidebar="collapsed"] header.blog-sidebar {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  html[data-sidebar="collapsed"] section.blog-main {
+    float: none;
+    width: auto;
+    max-width: none;
+  }
+}

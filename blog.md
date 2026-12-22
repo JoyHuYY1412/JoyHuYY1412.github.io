@@ -112,17 +112,17 @@ permalink: /blog/
   </div>
 
   <div class="blog-entry-title b-zh">
-    <a href="./robin-scientific-discovery-agent/?lang=zh">拆解 Robin（Nature 2026）：半自主科研智能体的工程取舍，以及哪些设计值得搬进细胞治疗与 AI4Bio 系统</a>
+    <a href="./robin-scientific-discovery-agent/?lang=zh">精读 Robin（Nature 2026）：剥离包装之后，这套科研智能体真正做对了什么</a>
   </div>
   <div class="blog-entry-title b-en">
-    <a href="./robin-scientific-discovery-agent/?lang=en">Dissecting Robin (Nature 2026): Engineering Trade-Offs in Semi-Autonomous Scientific Agents and What Transfers to AI4Bio &amp; Cell Therapy</a>
+    <a href="./robin-scientific-discovery-agent/?lang=en">Reading Robin (Nature 2026): What Actually Works Beneath the "AI Scientist" Framing</a>
   </div>
 
   <div class="blog-entry-desc b-zh">
-    结合 Nature 正文、Methods、公开审稿档案与 Future-House/robin 源码，用图文拆解 Robin 的三层架构、PaperQA2 双速检索纠错、零微调专家蒸馏 BTL 排序与 Finch 视觉闭环共识分析，并重点高亮对 AI4Bio 文献记忆框架与细胞治疗研发智能体可直接复用、需升级改造与不适用的三层迁移清单。
+    对照 Nature 原文、Methods、公开审稿档案与 Future-House/robin 源码，梳理 Robin 的顶层固定编排、PaperQA2 双速检索纠错、零微调专家蒸馏 BTL 排序与 Finch 视觉闭环多轨迹分析，并讨论哪些设计值得迁移到 AI4Bio 文献记忆与细胞治疗系统，以及这套范式的真实边界。
   </div>
   <div class="blog-entry-desc b-en">
-    A visual, code-grounded breakdown of Ghareeb et al. (Nature 2026), dissecting Robin's three-layer hybrid orchestration, two-speed PaperQA2 error buffering, zero-training BTL rubric distillation, and Finch's vision-in-the-loop consensus pipeline—with highlighted takeaways and a three-tier adoption matrix for AI4Bio and cell-therapy agents.
+    A code-grounded reading note on Ghareeb et al. (Nature 2026), unpacking Robin's deterministic top-level loop, two-speed PaperQA2 error buffering, zero-training BTL rubric distillation, and Finch's visual-feedback consensus—and examining what transfers to AI4Bio and cell-therapy systems.
   </div>
 
   <div class="blog-links">

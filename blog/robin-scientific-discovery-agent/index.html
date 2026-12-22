@@ -3,24 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <title>拆解 Robin（Nature 2026）：半自主科研智能体的工程取舍与迁移清单 | Xinting Hu | USTC</title>
+  <title>精读 Robin（Nature 2026）：剥离包装之后，这套科研智能体真正做对了什么 | Xinting Hu | USTC</title>
   <link rel="icon" href="../../assets/img/myfavicon.ico" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Ubuntu+Mono&family=Source+Sans+3:wght@400;600;700&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../assets/css/blog-sidebar-toggle.css" />
+  <script src="../../assets/js/blog-sidebar-toggle.js"></script>
   <style>
     :root {
       --global-bg-color: #ffffff;
       --global-theme-color: #13294B;
       --global-link-color: #3399cc;
       --global-link-hover: #006699;
-      --amber-accent: #B45309;
-      --amber-bg: #FFFBEB;
-      --amber-border: #F59E0B;
-      --amber-mark: #FEF3C7;
-      --teal-accent: #0F766E;
-      --teal-bg: #F0FDFA;
-      --red-accent: #B91C1C;
-      --red-bg: #FEF2F2;
     }
     * { box-sizing: border-box; }
     body {
@@ -28,11 +22,11 @@
       margin: 0;
       padding: 0;
       color: #333333;
-      font: 16px/1.76 "Crimson Pro", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", serif;
+      font: 16px/1.78 "Crimson Pro", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", serif;
       -webkit-font-smoothing: antialiased;
     }
     html[data-lang="en"] body {
-      font: 17.5px/1.68 "Crimson Pro", Georgia, serif;
+      font: 17.5px/1.7 "Crimson Pro", Georgia, serif;
       color: #333333;
     }
     html[data-lang="en"] .lang-zh { display: none !important; }
@@ -58,6 +52,10 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      transition: max-width 0.2s ease;
+    }
+    html[data-sidebar="collapsed"] .topnav-inner {
+      max-width: 1120px;
     }
     .topnav-brand {
       display: inline-flex;
@@ -131,32 +129,22 @@
       color: #13294B;
     }
 
-    /* Subtle Editorial Reading Progress Bar */
-    .read-progress {
-      position: fixed;
-      top: 46px;
-      left: 0;
-      height: 2.5px;
-      width: 0%;
-      background: #B45309;
-      z-index: 998;
-      transition: width 0.08s linear;
-    }
-
     /* Homepage Wrapper & Two-Column Academic Layout */
     .wrapper {
       width: 1040px;
       margin: 0 auto;
       padding: 0 18px;
+      transition: width 0.2s ease, max-width 0.2s ease;
     }
     header.blog-sidebar {
       width: 215px;
       float: left;
       position: fixed;
-      top: 48px;
-      padding-top: 2.3em;
+      top: 46px;
+      padding-top: 2.4em;
       max-height: calc(100vh - 60px);
       overflow-y: auto;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
     .sidebar-profile {
       text-align: center;
@@ -203,22 +191,19 @@
       list-style: none;
       padding: 0;
       margin: 0 0 14px;
-      font-size: 13.6px;
-      line-height: 1.45;
+      font-size: 13.8px;
+      line-height: 1.48;
     }
     .toc-list li { margin-bottom: 6px; }
     .toc-list a {
       color: #595959;
       text-decoration: none;
       display: block;
-      padding: 2px 0 2px 8px;
-      border-left: 2px solid transparent;
-      transition: color 0.12s ease, border-color 0.12s ease;
+      padding: 2px 0;
     }
-    .toc-list a:hover, .toc-list a.active-toc {
+    .toc-list a:hover {
       color: #13294B;
-      border-left-color: #B45309;
-      font-weight: 600;
+      text-decoration: underline;
     }
     .back-blog-link {
       font-size: 13.5px;
@@ -234,118 +219,74 @@
       width: 755px;
       float: right;
       padding-top: 5.0em;
-      padding-bottom: 80px;
+      padding-bottom: 76px;
+      transition: width 0.2s ease, max-width 0.2s ease;
     }
 
-    /* Typography */
+    /* Clean Monochrome + Navy Academic Typography */
     a { color: #3399cc; text-decoration: none; }
     a:hover { color: #006699; text-decoration: underline; }
-    strong { color: #1a1a1a; font-weight: 600; }
+    strong { color: #1c1c1c; font-weight: 600; }
+
+    /* Subtle Editorial Highlight (Muted Slate-Navy Wash, Zero Rainbow) */
+    .hl {
+      background: #eef3f8;
+      color: #13294B;
+      padding: 1px 4px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
 
     .post-header {
       border-bottom: 1px solid #e5e5e5;
       padding-bottom: 18px;
-      margin-bottom: 22px;
+      margin-bottom: 26px;
     }
     .post-meta {
       font-family: "Ubuntu Mono", monospace;
-      font-size: 12.8px;
-      color: #6b7280;
+      font-size: 13px;
+      color: #777777;
       margin-bottom: 8px;
     }
     .post-header h1 {
-      font-size: 26.5px;
+      font-size: 27px;
       font-weight: 600;
       color: #13294B;
       line-height: 1.32;
       margin: 0 0 12px;
     }
     html[data-lang="en"] .post-header h1 {
-      font-size: 29.5px;
+      font-size: 30px;
       line-height: 1.24;
     }
     .post-lead {
-      font-size: 15.6px;
-      color: #4b5563;
-      margin: 0 0 14px;
+      font-size: 15.5px;
+      color: #595959;
+      margin: 0;
       line-height: 1.7;
     }
     html[data-lang="en"] .post-lead { font-size: 17px; }
 
-    .paper-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 8px;
-    }
-    .paper-links a {
-      font-family: "Source Sans 3", -apple-system, sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      color: #13294B;
-      border: 1px solid #cbd5e1;
-      border-radius: 3px;
-      padding: 2px 9px;
-      background: #f8fafc;
-      text-decoration: none;
-    }
-    .paper-links a:hover {
-      border-color: #13294B;
-      background: #eef2f7;
-    }
-
-    /* Hairline At-a-Glance Metric Strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 18px 0 22px;
-      padding: 12px 0;
-      border-top: 1px solid #e5e7eb;
-      border-bottom: 1px solid #e5e7eb;
-    }
-    .kpi-item {
-      padding: 0 8px;
-      border-right: 1px solid #f0f0f0;
-    }
-    .kpi-item:last-child { border-right: none; }
-    .kpi-val {
-      font-family: "Source Sans 3", -apple-system, sans-serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: #13294B;
-      line-height: 1.25;
-      margin-bottom: 3px;
-    }
-    .kpi-val.accent { color: #B45309; }
-    .kpi-val.teal { color: #0F766E; }
-    .kpi-desc {
-      font-family: "Source Sans 3", -apple-system, sans-serif;
-      font-size: 12px;
-      line-height: 1.42;
-      color: #64748b;
-    }
-
     section.blog-main h2 {
       color: #13294B;
       font-weight: 600;
-      font-size: 21.5px;
-      line-height: 1.32;
-      margin: 2.3em 0 0.75em;
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 2.3em 0 0.8em;
       padding-bottom: 6px;
       border-bottom: 1px solid #e5e5e5;
-      scroll-margin-top: 66px;
+      scroll-margin-top: 64px;
     }
-    html[data-lang="en"] section.blog-main h2 { font-size: 23.5px; }
+    html[data-lang="en"] section.blog-main h2 { font-size: 24px; }
     section.blog-main h3 {
       color: #13294B;
       font-weight: 600;
-      font-size: 17px;
+      font-size: 17.5px;
       line-height: 1.38;
-      margin: 1.55em 0 0.55em;
+      margin: 1.65em 0 0.6em;
     }
-    html[data-lang="en"] section.blog-main h3 { font-size: 19px; }
-    section.blog-main p { margin: 0 0 15px; }
+    html[data-lang="en"] section.blog-main h3 { font-size: 19.5px; }
+    section.blog-main p { margin: 0 0 16px; }
     section.blog-main ul, section.blog-main ol {
       margin: 0 0 18px;
       padding-left: 1.35em;
@@ -354,7 +295,7 @@
 
     code {
       font-family: "Ubuntu Mono", Monaco, Consolas, monospace;
-      font-size: 0.87em;
+      font-size: 0.88em;
       background: #f8f8f8;
       padding: 1px 5px;
       border-radius: 3px;
@@ -362,187 +303,73 @@
       color: #333333;
     }
 
-    /* Inline Highlighter for High-Value Reusable Patterns */
-    mark.hl {
-      background: var(--amber-mark);
-      color: #1f2937;
-      padding: 1px 4px;
-      border-radius: 2px;
-      font-weight: 600;
-    }
-
-    /* Editorial Callout Boxes */
-    .callout {
+    /* Quiet Restrained Margin/Takeaway Blockquote (Exact Homepage Navy + Gray) */
+    blockquote.note-box {
+      background: #f7f9fc;
+      border-left: 3px solid #13294B;
       margin: 18px 0 22px;
-      padding: 13px 16px 13px 18px;
-      border-radius: 0 4px 4px 0;
-      font-size: 14.8px;
-      line-height: 1.68;
+      padding: 12px 16px;
+      font-style: normal;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #333333;
     }
-    html[data-lang="en"] .callout { font-size: 16px; line-height: 1.62; }
-    .callout p { margin: 0 0 8px; }
-    .callout p:last-child { margin-bottom: 0; }
-    .callout ul { margin: 6px 0 0; padding-left: 1.25em; }
-    .callout li { margin-bottom: 5px; }
-
-    .callout-kicker {
-      font-family: "Source Sans 3", -apple-system, sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    html[data-lang="en"] blockquote.note-box {
+      font-size: 16.2px;
+      line-height: 1.64;
     }
+    blockquote.note-box p { margin: 0 0 8px; }
+    blockquote.note-box p:last-child { margin-bottom: 0; }
 
-    /* Highlighted Reusable Takeaway Box (Amber) */
-    .callout-takeaway {
-      background: var(--amber-bg);
-      border: 1px solid #FDE68A;
-      border-left: 4px solid var(--amber-accent);
-      color: #3f2e15;
-    }
-    .callout-takeaway .callout-kicker { color: #92400E; }
-    .callout-takeaway strong { color: #78350F; }
-
-    /* Context / Core Thesis Box (Navy) */
-    .callout-note {
-      background: #fafbfc;
-      border: 1px solid #e5e7eb;
-      border-left: 3.5px solid #13294B;
-      color: #374151;
-    }
-    .callout-note .callout-kicker { color: #13294B; }
-
-    /* Engineering Pitfall & Boundary Box (Muted Crimson) */
-    .callout-pitfall {
-      background: var(--red-bg);
-      border: 1px solid #FECACA;
-      border-left: 4px solid var(--red-accent);
-      color: #451a1a;
-    }
-    .callout-pitfall .callout-kicker { color: #991B1B; }
-    .callout-pitfall strong { color: #7F1D1D; }
-
-    /* Collapsible Prompt / Code Drawer */
+    /* Collapsible Prompt / Code Example */
     details.code-drawer {
       margin: 16px 0 22px;
-      border: 1px solid #e2e8f0;
-      border-radius: 4px;
+      border: 1px solid #e5e5e5;
+      border-radius: 3px;
       background: #fafbfc;
     }
     details.code-drawer summary {
       cursor: pointer;
-      padding: 9px 14px;
+      padding: 8px 14px;
       font-family: "Source Sans 3", -apple-system, sans-serif;
       font-size: 13.5px;
       font-weight: 600;
       color: #13294B;
       user-select: none;
     }
-    details.code-drawer summary:hover { background: #f1f5f9; }
+    details.code-drawer summary:hover { background: #f2f4f7; }
     .drawer-body {
       padding: 10px 14px 14px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid #e5e5e5;
       background: #ffffff;
-      font-size: 13.8px;
-      line-height: 1.62;
+      font-size: 14px;
+      line-height: 1.65;
     }
     .drawer-body pre {
       margin: 8px 0 12px;
       padding: 10px 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #f8f9fa;
+      border: 1px solid #e5e5e5;
       border-radius: 3px;
       font-family: "Ubuntu Mono", monospace;
       font-size: 12.2px;
       line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
-      color: #1e293b;
+      color: #2b2b2b;
     }
-
-    /* Interactive 3-Round Walkthrough Tabs */
-    .round-tabs {
-      margin: 20px 0 24px;
-      border: 1px solid #dbe2ea;
-      border-radius: 5px;
-      overflow: hidden;
-      background: #ffffff;
-    }
-    .round-tab-bar {
-      display: flex;
-      background: #f8fafc;
-      border-bottom: 1px solid #dbe2ea;
-    }
-    .round-tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 10px 12px;
-      font-family: "Source Sans 3", -apple-system, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: #475569;
-      cursor: pointer;
-      border-bottom: 2.5px solid transparent;
-      text-align: center;
-      transition: background 0.12s ease, color 0.12s ease;
-    }
-    .round-tab-btn:hover { background: #f1f5f9; color: #13294B; }
-    .round-tab-btn.active {
-      background: #ffffff;
-      color: #13294B;
-      border-bottom-color: #B45309;
-    }
-    .round-panel {
-      display: none;
-      padding: 16px 18px;
-      font-size: 14.5px;
-      line-height: 1.66;
-    }
-    .round-panel.active { display: block; }
-    .round-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 8px;
-    }
-    .round-cell {
-      padding: 10px 12px;
-      background: #fafbfc;
-      border: 1px solid #e5e7eb;
-      border-radius: 4px;
-    }
-    .round-cell.result-cell {
-      background: #F0FDFA;
-      border-color: #99F6E4;
-    }
-    .round-cell-title {
-      font-family: "Source Sans 3", -apple-system, sans-serif;
-      font-size: 11.8px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #13294B;
-      margin-bottom: 4px;
-    }
-    .round-cell.result-cell .round-cell-title { color: #0F766E; }
-    .round-cell p { margin: 0; font-size: 13.8px; line-height: 1.58; }
 
     /* Equations */
     .eq-wrap {
       background: #fcfcfd;
-      border-left: 2.5px solid #13294B;
+      border-left: 2px solid #13294B;
       padding: 10px 16px;
-      margin: 16px 0;
+      margin: 16px 0 18px;
       overflow-x: auto;
     }
-    .eq-wrap .katex-display { margin: 0.25em 0; font-size: 0.98em; }
+    .eq-wrap .katex-display { margin: 0.2em 0; font-size: 0.96em; }
 
-    /* Figures + Lightbox */
+    /* Clean Original Figures + Lightbox */
     .fig-card {
       margin: 22px 0 26px;
       padding: 12px 14px 10px;
@@ -557,25 +384,22 @@
       margin: 0 auto;
       cursor: zoom-in;
     }
-    .fig-card.fig-medium img { max-width: 84%; }
+    .fig-card.fig-medium img { max-width: 82%; }
     .fig-card figcaption {
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px solid #f0f0f0;
-      font-size: 13.4px;
-      line-height: 1.56;
+      font-size: 13.5px;
+      line-height: 1.58;
       color: #595959;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
     }
-    html[data-lang="en"] .fig-card figcaption { font-size: 14.5px; }
-    .fig-actions {
-      display: inline-flex;
-      gap: 5px;
-      flex: none;
-    }
+    html[data-lang="en"] .fig-card figcaption { font-size: 14.8px; }
+    .fig-actions { display: inline-flex; gap: 5px; flex: none; }
+
     .btn {
       color: #000000;
       background: #ffffff;
@@ -594,7 +418,7 @@
       background: #f5f7fa;
     }
 
-    /* Clean Academic Tables */
+    /* Clean Monochrome Academic Tables */
     .tbl-wrap {
       margin: 22px 0 26px;
       border-top: 1.5px solid #13294B;
@@ -612,7 +436,7 @@
       font-weight: 600;
       color: #13294B;
     }
-    html[data-lang="en"] .tbl-bar { font-size: 14.8px; }
+    html[data-lang="en"] .tbl-bar { font-size: 15px; }
     table { width: 100%; border-collapse: collapse; margin: 0; }
     th, td {
       text-align: left;
@@ -620,10 +444,10 @@
       border-bottom: 1px solid #eaeaea;
       vertical-align: top;
       font-size: 13.8px;
-      line-height: 1.56;
+      line-height: 1.58;
       color: #333333;
     }
-    html[data-lang="en"] th, html[data-lang="en"] td { font-size: 14.8px; }
+    html[data-lang="en"] th, html[data-lang="en"] td { font-size: 15px; }
     tr:last-child td { border-bottom: none; }
     th {
       color: #13294B;
@@ -631,23 +455,9 @@
       background: #fafbfc;
       border-bottom: 1px solid #d5dbe3;
     }
-    tr.row-hl td { background: #FFFDF5; }
+    tr.row-focus td { background: #f7f9fc; }
 
-    /* Adoption Tier Badges */
-    .tier-badge {
-      display: inline-block;
-      font-family: "Source Sans 3", -apple-system, sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .tier-adopt { background: #ECFDF5; color: #065F46; border: 1px solid #6EE7B7; }
-    .tier-adapt { background: #FFFBEB; color: #92400E; border: 1px solid #FCD34D; }
-    .tier-stop  { background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
-
-    /* Lightbox Modal */
+    /* Lightbox */
     .lightbox {
       display: none;
       position: fixed;
@@ -671,24 +481,29 @@
     }
 
     @media print, screen and (max-width: 1040px) {
-      .wrapper { width: auto; }
-      header.blog-sidebar, section.blog-main {
+      .sidebar-toggle { display: none; }
+      .wrapper, html[data-sidebar="collapsed"] .wrapper { width: auto; max-width: none; }
+      header.blog-sidebar, html[data-sidebar="collapsed"] header.blog-sidebar {
         float: none;
         position: static;
         width: auto;
-      }
-      header.blog-sidebar {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
         padding-top: 66px;
         max-height: none;
         border-bottom: 1px solid #e5e5e5;
         margin-bottom: 16px;
       }
+      section.blog-main, html[data-sidebar="collapsed"] section.blog-main {
+        float: none;
+        position: static;
+        width: auto;
+        max-width: none;
+        padding-top: 10px;
+      }
       .sidebar-profile { display: flex; align-items: center; gap: 14px; text-align: left; }
       .sidebar-profile img { width: 56px; height: 56px; margin-bottom: 0; }
-      section.blog-main { padding-top: 10px; }
-      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-      .kpi-item { border-right: none; border-bottom: 1px solid #f0f0f0; padding: 6px 4px; }
-      .round-grid { grid-template-columns: 1fr; }
       .fig-card.fig-medium img { max-width: 100%; }
     }
   </style>
@@ -699,6 +514,9 @@
       var saved = (qLang === "en" || qLang === "zh") ? qLang : (localStorage.getItem("xh_blog_lang") || "zh");
       document.documentElement.setAttribute("data-lang", saved);
       document.documentElement.setAttribute("lang", saved === "en" ? "en-US" : "zh-CN");
+      if (localStorage.getItem("xh_blog_sidebar") === "collapsed") {
+        document.documentElement.setAttribute("data-sidebar", "collapsed");
+      }
     })();
   </script>
 </head>
@@ -720,11 +538,10 @@
           <button type="button" id="btn-zh" onclick="setLang('zh')">中文</button>
           <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
-        <button type="button" id="local-finder-btn" class="finder-nav-btn" onclick="openInFinder()">📂 Finder</button>
+        <button type="button" id="local-finder-btn" class="finder-nav-btn" onclick="openInFinder()">Finder</button>
       </div>
     </div>
   </div>
-  <div class="read-progress" id="read-progress"></div>
 
   <div class="wrapper">
     <header class="blog-sidebar">
@@ -742,20 +559,20 @@
         <span class="lang-en">Contents</span>
       </div>
       <ul class="toc-list lang-zh">
-        <li><a href="#sec-scope-zh">0. 场景定位与三层架构</a></li>
-        <li><a href="#sec-rag-zh">1. 文献底座与双速检索</a></li>
-        <li><a href="#sec-rank-zh">2. 实验先行与专家排序</a></li>
-        <li><a href="#sec-finch-zh">3. Finch 视觉闭环与实证</a></li>
-        <li><a href="#sec-adopt-zh">4. 迁移清单与适用边界</a></li>
-        <li><a href="#sec-refs-zh">5. 参考资料与源码</a></li>
+        <li><a href="#sec-arch-zh">1. 顶层其实没有自由 Agent</a></li>
+        <li><a href="#sec-rag-zh">2. 文献底座与两级防幻觉</a></li>
+        <li><a href="#sec-rank-zh">3. 先选实验再找药，与零微调排序</a></li>
+        <li><a href="#sec-finch-zh">4. 看图圈门、多轨迹共识与原代验证</a></li>
+        <li><a href="#sec-takeaway-zh">5. 对我们自己做生物智能体的启发与边界</a></li>
+        <li><a href="#sec-refs-zh">参考资料</a></li>
       </ul>
       <ul class="toc-list lang-en">
-        <li><a href="#sec-scope-en">0. Scope &amp; Architecture</a></li>
-        <li><a href="#sec-rag-en">1. Evidence &amp; Two-Speed RAG</a></li>
-        <li><a href="#sec-rank-en">2. Assay-First &amp; BTL Judge</a></li>
-        <li><a href="#sec-finch-en">3. Finch Vision Loop &amp; dAMD</a></li>
-        <li><a href="#sec-adopt-en">4. Adoption Matrix &amp; Limits</a></li>
-        <li><a href="#sec-refs-en">5. References &amp; Code</a></li>
+        <li><a href="#sec-arch-en">1. No Free Planner at the Top</a></li>
+        <li><a href="#sec-rag-en">2. Literature Grounding &amp; Two-Speed RAG</a></li>
+        <li><a href="#sec-rank-en">3. Assay-First &amp; Zero-Training BTL</a></li>
+        <li><a href="#sec-finch-en">4. Visual Gating, Consensus &amp; Primary Cells</a></li>
+        <li><a href="#sec-takeaway-en">5. What Transfers to AI4Bio &amp; Cell Therapy</a></li>
+        <li><a href="#sec-refs-en">References</a></li>
       </ul>
 
       <a class="back-blog-link" href="../">
@@ -773,462 +590,311 @@
 <div class="lang-zh">
   <div class="post-header">
     <div class="post-meta">[Dec. 2026] &nbsp;·&nbsp; Xinting Hu &nbsp;·&nbsp; AI4Science · Scientific Agents · Drug Repurposing · Cell Therapy</div>
-    <h1>拆解 Robin（Nature 2026）：半自主科研智能体的工程取舍，以及哪些设计值得搬进细胞治疗与 AI4Bio 系统</h1>
+    <h1>精读 Robin（Nature 2026）：剥离包装之后，这套科研智能体真正做对了什么</h1>
     <p class="post-lead">
-      剥离论文摘要里“AI 科学家”的宏大叙事，结合 <em>Nature</em> 正文、Methods、公开审稿档案与 <code>Future-House/robin</code> 源码，梳理 Robin 真正跑通的七个设计决策。文中所有<mark class="hl">琥珀色高亮区块</mark>专门标出对我们搭建生物医学文献记忆、细胞治疗研发智能体与干湿实验分析闭环最具直接复用价值的做法，同时点出源码里留下的工程坑与范式边界。
+      对照 <a href="https://www.nature.com/articles/s41586-026-10652-y" target="_blank" rel="noopener"><em>Nature</em> 原文</a>、Methods、30 页公开审稿档案与开源仓库 <a href="https://github.com/Future-House/robin" target="_blank" rel="noopener"><code>Future-House/robin</code></a>，还原 Robin 从文献检索、候选排序到湿实验数据分析的真实做法，并重点梳理对我们搭建 AI4Bio 与细胞治疗研发系统真正可借鉴的部分和边界。
     </p>
-    <div class="paper-links">
-      <a href="https://www.nature.com/articles/s41586-026-10652-y" target="_blank" rel="noopener">Nature 2026 原文</a>
-      <a href="https://github.com/Future-House/robin" target="_blank" rel="noopener">GitHub: Future-House/robin</a>
-      <a href="https://github.com/Future-House/paper-qa" target="_blank" rel="noopener">PaperQA2</a>
-      <a href="#sec-adopt-zh">直达：迁移清单与边界</a>
-    </div>
   </div>
 
-  <!-- 4-KPI Strip -->
-  <div class="kpi-strip">
-    <div class="kpi-item">
-      <div class="kpi-val">551 篇 / 30 min</div>
-      <div class="kpi-desc">单轮典型文献综合量，核心检索账单约 US$10.76</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val teal">0% vs. 44.5%</div>
-      <div class="kpi-desc">Crow / Falcon 与裸 <code>o4-mini</code> 的人工核查虚假引用率</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val accent">7.25 / 10</div>
-      <div class="kpi-desc">零微调评委与专家 Top-10 重合度（自一致性 88% vs. 61%）</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val">713× 效价</div>
-      <div class="kpi-desc">次轮命中 Ripasudil 在老年原代 RPE 细胞中相对 Y-27632 的效价优势</div>
-    </div>
-  </div>
+  <p>
+    每次看到标题带“automating scientific discovery”的顶刊文章，最有效的读法往往是先跳过摘要里的宏大叙事，直接翻开 Methods 和 GitHub 代码，看它究竟在哪个具体场景下跑通了什么，又把哪些脏活留给了人。FutureHouse 联合牛津大学、福特汉姆大学发表在 <em>Nature</em>（2026, Vol. 655, pp. 497–505）的 <strong>Robin</strong> 很适合做一次这样的拆解——它并没有发明新的底层大模型，但工程取舍非常克制，恰恰因为克制，里面有几处做法对我们自己做生物医学文献记忆和细胞治疗智能体很有参考价值。
+  </p>
 
-  <!-- Editorial TL;DR Takeaway Box -->
-  <div class="callout callout-takeaway">
-    <div class="callout-kicker">核心阅读导览 · 对 AI4Bio 与细胞治疗研发系统最有用的 4 个设计</div>
-    <p>如果只花两分钟读这篇拆解，建议优先盯住以下四处已经过实验与源码验证的工程选择：</p>
-    <ul>
-      <li><strong>顶层固定流程 + 底层局部自主</strong>（<a href="#sec-scope-zh">第 0 节</a>）：不要迷信全开放多智能体自由路由；把科研主流程锁死为强类型确定性步骤，只把多步探索权留给文献检索与代码分析。</li>
-      <li><strong>两级检索的下游独立复查效应</strong>（<a href="#sec-rag-zh">第 1 节</a>）：先广度摸底、再对每个候选独立重查原文和临床库，即使上游出错，下游也能把虚假引用压回 0%。</li>
-      <li><strong>零微调专家偏好蒸馏 + 稀疏 BTL 排序</strong>（<a href="#sec-rank-zh">第 2 节</a>）：不碰昂贵的 RLHF，靠少量专家两两选择反推静态评审细则，再配稀疏成对淘汰赛拟合全局得分（复现时需补随机换序）。</li>
-      <li><strong>视觉反馈圈门 + 8 轨迹二阶共识</strong>（<a href="#sec-finch-zh">第 3 节</a>）：把流式散点图 PNG 直接传回多模态模型实现“看图调阈值”，并用多轨迹 Meta 投票消除生信脚本的随机波动。</li>
-    </ul>
-  </div>
+  <p>
+    先把这篇文章实际解决的场景定准。Robin 做的不是从零设计新分子，而是<strong>早期临床前药物重定位（老药新用）</strong>中，从查文献定实验、筛出商业现货单药，到分析体外细胞实验数据并迭代下一轮假说这一段干湿闭环。论文选了临床缺药的<strong>干性年龄相关性黄斑变性（dAMD）</strong>作为示范：经过两轮干湿迭代，在体外原代细胞中验证出日本已获批的青光眼老药 <strong>Ripasudil</strong> 和新命中分子 <strong>KL001</strong>，并补做 Bulk RNA-seq 发现脂质外排泵基因 <code>ABCA1</code> 上调 3 倍。整个验证停在<strong>体外原代细胞实验与机制探索阶段</strong>，没有覆盖动物体内药效、制剂开发或临床试验。
+  </p>
 
-  <!-- ==================== 0. 场景定位与三层架构 ==================== -->
-  <section id="sec-scope-zh">
-    <h2>0. 场景定位与三层架构</h2>
-
-    <div class="callout callout-note">
-      <div class="callout-kicker">一句话定位</div>
-      <p>
-        <strong>Robin</strong> 主要解决<strong>早期临床前药物重定位（老药新用）</strong>中，从查文献定实验、筛出商业现货单药，到分析体外细胞实验数据并迭代下一轮假说的干湿闭环问题。论文以临床缺药的<strong>干性年龄相关性黄斑变性（dAMD）</strong>为示范，经两轮迭代在体外原代细胞中验证出日本已获批的青光眼老药 <strong>Ripasudil</strong> 和新命中分子 <strong>KL001</strong>，并通过补做 Bulk RNA-seq 发现脂质外排泵基因 <code>ABCA1</code> 上调 3 倍。整个验证停在<strong>体外原代细胞实验与机制探索阶段</strong>，未覆盖动物体内药效、制剂开发或临床试验。
-      </p>
-    </div>
+  <!-- ==================== 1. 顶层其实没有自由 Agent ==================== -->
+  <section id="sec-arch-zh">
+    <h2>1. 系统层级：顶层其实没有自由 Agent</h2>
 
     <p>
-      FutureHouse 团队将整套系统命名为 <strong>Robin</strong>。很多人在初读论文时容易把系统名和内部子代理混为一谈，实际上它的调用层级非常清晰，由<strong>顶层流程控制、底层执行代理、人工实验与把关</strong>三层构成：
+      初读论文容易把整套系统和里面的几个子代理混在一起。打开代码之后，它的三层结构非常清楚。最上层的 <strong>Robin</strong> 本身负责串联四步流程：选体外实验、提候选老药、分析实验数据、把结论回注到下一轮。其中 <code>o4-mini</code> 负责拆检索问题、起草假说和总结实验结论，<code>Claude 3.7 Sonnet</code> 负责两两评审排序（评审细则由 <code>Gemini 2.5 Pro</code> 离线从人类专家标注中总结出来）。
     </p>
 
-    <ul>
-      <li><strong>顶层编排与评审（Robin）</strong>：按固定四步顺序串联全流程（选体外实验 → 提候选药物 → 分析实验数据 → 进入下一轮迭代）。其中 <code>o4-mini</code> 负责拆解检索问题、起草假说和总结实验结论，<code>Claude 3.7 Sonnet</code> 负责对候选方案做两两比较排序（评审标准由 <code>Gemini 2.5 Pro</code> 离线从人类专家的偏好标注中总结出来）。</li>
-      <li><strong>底层执行代理</strong>：
-        <ul>
-          <li><strong>文献检索代理 Crow 与 Falcon</strong>：均运行在云端 PaperQA2 平台上；<strong>Crow</strong> 负责快速广度调研和实验方案简报，<strong>Falcon</strong> 负责逐个深挖候选药物的正反证据。</li>
-          <li><strong>数据分析代理 Finch</strong>：基于 <code>Claude 3.7 Sonnet</code> 和预装生信环境的 Docker 容器（<code>BixBench-env:v1.0</code>），自主编写 R/Python 脚本分析流式和测序数据。</li>
-        </ul>
-      </li>
-      <li><strong>人工参与环节</strong>：系统并非全自动。离线阶段由领域专家做少量候选药的两两偏好标注；在线阶段由研究人员根据实验室通量挑选待测药物、编写并执行湿实验 SOP、以及完成 RNA-seq 原始测序数据的比对和计数。</li>
-    </ul>
-
-    <figure class="fig-card">
-      <img id="fig-arch-zh" src="./figs/fig_arch_zh.svg" alt="Robin 三层系统架构与顶层固定四步闭环图" onclick="openLightbox(this.src, this.alt)" title="点击放大查看矢量图" />
-      <figcaption>
-        <span><strong>图 1（源码级架构拆解）</strong>：Robin 的三层混合控制架构。顶层锁死为确定性 4 步编排，底层仅将开放探索权下沉至文献检索与容器代码分析，底部虚线框标出真实的离线标注与湿实验人工环节；<mark class="hl">琥珀色高亮框</mark>标出最值得直接借鉴的模块。</span>
-        <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-arch-zh').src, 'Robin Architecture (ZH)')">放大</button>
-          <a class="btn" href="./figs/fig_arch_zh.svg" target="_blank" rel="noopener">SVG</a>
-        </span>
-      </figcaption>
-    </figure>
+    <p>
+      真正带自主探索能力的，是挂在底层的两类专精执行代理：一类是跑在云端 PaperQA2 平台上的文献检索代理 <strong>Crow</strong>（快速广度调研）和 <strong>Falcon</strong>（单药深度背调）；另一类是跑在预装生信 Docker 容器（<code>BixBench-env:v1.0</code>）里的代码分析代理 <strong>Finch</strong>（底层 <code>Claude 3.7 Sonnet</code>），负责写 R/Python 脚本解析原始流式和测序数据。最底层则是明确的人工参与环节：离线阶段由领域专家做少量候选药的两两偏好标注；在线阶段由研究人员按实验室通量挑药、写湿实验 SOP、养细胞测流式，并完成 RNA-seq 原始读段的比对和计数。
+    </p>
 
     <figure class="fig-card fig-medium">
-      <img id="fig-nature1-zh" src="./figs/nature_fig1.png" loading="lazy" alt="Nature 2026 Figure 1: Robin multi-agent overview" onclick="openLightbox(this.src, this.alt)" title="点击全屏查看 Nature 原图" />
+      <img id="fig-n1-zh" src="./figs/nature_fig1.png" alt="Nature 2026 Figure 1: Robin multi-agent overview" onclick="openLightbox(this.src, this.alt)" title="点击放大查看原图" />
       <figcaption>
-        <span><strong>图 2（论文原图，Ghareeb et al., <em>Nature</em> 2026, Fig. 1，CC BY-NC-ND 4.0）</strong>：论文展示的高层闭环视图。a 为输入疾病名到输出候选药的总闭环；b 为假设生成与湿实验分析的循环交互；c 为 Crow、Falcon 与 Finch 三个专精代理的分工定义。</span>
+        <span><strong>图 1（Ghareeb et al., <em>Nature</em> 2026, Fig. 1，CC BY-NC-ND 4.0）</strong>：Robin 的高层闭环视图（a）、假设生成与湿实验分析的交互流程（b）以及 Crow、Falcon 与 Finch 三个子代理的职责划分（c）。</span>
         <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-nature1-zh').src, 'Nature 2026 Fig. 1')">放大</button>
+          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-n1-zh').src, 'Nature 2026 Fig. 1')">放大</button>
         </span>
       </figcaption>
     </figure>
 
-    <div class="callout callout-takeaway">
-      <div class="callout-kicker">对科研与细胞治疗智能体的直接启发 · 01 · 主动给顶层“去 Agent 化”</div>
-      <p>
-        作者在 <em>Methods</em> 中非常坦诚地交代了一个反直觉的实践结论：早期原型确实做成了自由规划工具顺序的自主 Agent，但反复测试后发现，模型几乎每次都按完全相同的顺序调用子工具。于是团队主动把顶层规划器删掉，固化为确定性 Python / Jupyter 四步脚本，并用 Pydantic 在启动时强校验所有提示词占位符。
-      </p>
-      <p>
-        <strong>迁移建议</strong>：在细胞治疗文献综述、靶点筛选或湿实验数据处理等<strong>宏观步骤本就清晰</strong>的科研场景里，不要在顶层硬塞自由路由的多智能体对话。把宏观阶段锁成确定性状态机，把算力和自主权全部留给底层真正需要多跳推理的节点（文献核查、沙箱生信编码），稳定性和成本控制会直接上一个台阶。
-      </p>
-    </div>
+    <blockquote class="note-box">
+      <p><strong>值得重点借鉴的一处工程取舍</strong>：作者在 Methods 里坦承，早期原型确实做成了让顶层 Agent 自由规划工具顺序的开放架构，但实际跑下来发现，模型几乎每次都按完全相同的顺序调用子工具。团队干脆主动把顶层规划器拿掉，固化成确定性的四步 Python / Jupyter 脚本（见 <code>robin_full.ipynb</code>），并用 Pydantic 在启动时强校验所有提示词占位符。<span class="hl">把宏观科研步骤锁死为确定性流程，只把多步自主探索权留给文献检索和代码沙箱</span>，大幅降低了跑飞和死循环风险。对我们搭建细胞治疗研发流水线来说，这是一个非常直接的设计原则——宏观上本就固定的科研阶段不需要自由路由的多智能体对话。</p>
+    </blockquote>
   </section>
 
-  <!-- ==================== 1. 文献底座与双速检索 ==================== -->
+  <!-- ==================== 2. 文献底座与两级防幻觉 ==================== -->
   <section id="sec-rag-zh">
-    <h2>1. 文献底座与双速检索：将虚假引用压至 0%</h2>
+    <h2>2. 文献底座与双速检索：把虚假引用压到 0%</h2>
 
-    <h3>1.1 可溯源、带来源质量加权的文献检索底座</h3>
     <p>
-      Robin 本地不维护向量库，而是通过平台接口调用托管的 <strong>PaperQA2</strong> 基础设施。与只检索 PubMed 摘要的常见做法不同，这套底座的可靠性建立在四步具体操作上：
+      Robin 本地不建向量库，所有文献检索都通过平台接口调用托管的 <strong>PaperQA2</strong>。相比只检 PubMed 摘要的常见 RAG，这套底座的可靠性来自四件具体做法：第一，直接把论文 PDF 正文按<strong>页码切片并建索引</strong>，实跑日志里的引用会精确落到页码（例如 <code>bharti2022cellculturemodels pages 11-12</code>）；第二，向量召回原文片段后不直接拼接进终稿，而是先做<strong>重排与上下文摘要（RCS）</strong>，把无关段落滤掉，同时顺着参考文献和被引关系多跳补检，把关键词搜不到的奠基文章或反面证据找出来；第三，平台会自动给每篇文献附上<strong>被引次数、期刊质量分级和掠夺性期刊警示</strong>，让下游写作和排序显式权衡来源可信度；第四，把 <strong>ClinicalTrials.gov</strong>（带 NCT 编号的临床分期和失败记录）与 <strong>Open Targets</strong>（靶点-疾病遗传证据）封装为同级工具，在同一次检索里交叉查证。所有中间综述、30 份单药档案和评审日志均以纯文本和 CSV 保存在本地目录，随时可以逐条核查。
     </p>
-    <ol>
-      <li><strong>论文 PDF 按页码切片建索引</strong>：直接解析全文 PDF，把文本块绑定到精确页码（实跑日志中引用形式如 <code>bharti2022cellculturemodels pages 11-12</code>），而不是泛泛指向整篇摘要。</li>
-      <li><strong>重排与上下文摘要（RCS）+ 引文图谱多跳补检</strong>：向量初筛出的原文片段不直接塞进终稿生成器，而是先逐块评估相关性并提炼成聚焦当前问题的结构化证据；读到关键论文后，再顺着参考文献和被引关系向前后跳转，把靠关键词搜不到的奠基工作或反面证据挖出来。</li>
-      <li><strong>显式绑定被引频次与期刊质量警示</strong>：平台在把证据交给下游模型前，会自动附带来源质量说明（例如区分领域顶刊、常规同行评审与低质量/掠夺性期刊），让文献权威度直接参与后续论证与排序权衡。</li>
-      <li><strong>临床试验库与靶点库同级查证 + 全链路本地保存</strong>：将 <strong>ClinicalTrials.gov</strong>（带 NCT 编号的临床分期与成败记录）和 <strong>Open Targets</strong>（靶点-疾病遗传与功能关联）封装为同级查询工具；全流程产生的文献综述、30 份单药档案、每场两两裁决理由与多轨迹分析结果均以纯文本和 CSV 保存在本地目录，支持人工逐条核查。</li>
-    </ol>
 
-    <h3>1.2 长研究问题拆解、双速分层与下游再验证纠错</h3>
     <p>
-      查询构造上，Robin 不拿干瘪的短关键词去搜文献，而是先由 <code>o4-mini</code> 把疾病课题拆成多条视角不重复的完整调研子问题（源码中要求每条超过 30 个英文词，分别覆盖病理机制、细胞模型、标志物与检测技术等不同侧面），在选药阶段还按 <mark class="hl">50/50 强制对半分配查询槽位</mark>（一半查已有治疗格局、一半查疾病底层机制），避免检索结果全部集中在少数热门老药上。
+      在构造检索问题时，Robin 也不直接丢几个短关键词给搜索框，而是先由 <code>o4-mini</code> 把疾病课题拆成多条视角不重复的完整调研子问题（每条要求超过 30 个英文词，分别覆盖病理机制、细胞模型、标志物与检测技术等不同侧面）。到了选药阶段，提示词还强制把背景查询按 <span class="hl">50/50 对半分配</span>——一半查已有治疗格局，一半查疾病底层分子机制，防止检索结果全部集中在少数热门老药上。
     </p>
+
     <p>
-      执行检索时，系统分层调用同源的两档代理：轻量级的 <strong>Crow</strong>（均价 US$0.096/次）负责早期病理摸底与实验方案初评；深度型的 <strong>Falcon</strong>（均价 US$0.214/次）针对 30 个候选老药逐一开展涵盖临床史、作用机制、靶细胞表达核验与毒性局限的个案背调。单轮典型流程可在约 30 分钟内综合 <strong>551 篇</strong>文献，核心检索费用约 <strong>US$10.76</strong>。
+      真正执行检索时，系统分两档控制成本与深度：轻量代理 <strong>Crow</strong>（均价 US$0.096/次）负责前期的广度摸底和 10 份实验简报；深度代理 <strong>Falcon</strong>（均价 US$0.214/次）负责给 30 个候选药逐一撰写包含临床史、作用机制、靶细胞表达核验和毒性局限的尽调档案。单轮流程大约 30 分钟内综合 551 篇文献，核心检索账单约 US$10.76。
     </p>
+
     <p>
-      人工逐条参考文献核查揭示了一个非常关键的工程特性：Crow 把实验提案的虚假引用率从裸 <code>o4-mini</code> 的 <strong>44.5% ± 6.37%</strong> 降到了 <strong>0%</strong>；更进一步，消融实验表明，<strong>即便将上游 Crow 替换回会产生大量虚假引用的 <code>o4-mini</code>，只要保留下游 Falcon，Falcon 对每个分子独立重查原文后，依然能把最终候选档案的虚假引用率重新降到 0%</strong>。
+      人工逐条核查参考文献的结果很能说明这套分层设计的价值：裸 <code>o4-mini</code> 产出的实验提案有 <strong>44.5% ± 6.37%</strong> 的参考文献是编造的，Crow 把这一比例压到了 <strong>0%</strong>。更有意思的是消融实验里的一个现象：<span class="hl">即使人为把上游的 Crow 换回会大量编造引文的 <code>o4-mini</code>，只要下游保留 Falcon，Falcon 对每个候选药独立重查原文后，最终档案的虚假引用率依然能重新归零。</span>这种“先广度召回、再逐个独立核查”的两级结构，本质上给上游检索加了一道极低成本的纠错防火墙。
     </p>
 
     <details class="code-drawer">
-      <summary>展开查看：源码里的“20 人团队”查询提示词，以及官方仓库实跑出的 5 条 30+ 词真实子问题</summary>
+      <summary>附：源码里的查询提示词（“20 人团队”写法）与官方仓库实跑出的 5 条真实子问题</summary>
       <div class="drawer-body">
-        <p><strong>1. 为什么在 <code>prompts.py</code> 里写“交给一支 20 人的科研团队”</strong>：下游接收查询的是能读全文写综述的 Crow，不是传统布尔搜索引擎。这句提示词锚点配合 <code>30+ words</code>，能促使 <code>o4-mini</code> 产出视角正交、信息完整的子课题任务书：</p>
+        <p>在 <code>prompts.py</code> 的 <code>ASSAY_LITERATURE_USER_MESSAGE</code> 中，作者写了一句“这些查询会交给一支 20 人科研团队深入调研”来引导 <code>o4-mini</code> 写出适合 PaperQA2 深挖的长问题，而不是 PubMed 短词：</p>
         <pre>These queries will be given to a 20-person scientific team to research in depth,
 so they should be able to capture broadly relevant information (30+ words) and
 search relevant literature across biomedical, clinical, and biochemical literature
 about the disease or therapeutic landscape. Don't look up specific drugs, but any
 relevant scientific information that may help with assay development.</pre>
-        <p><strong>2. 官方仓库 <code>Future-House/robin</code>（老年性耳聋示例）实际生成的 5 条选实验子问题</strong>（恰好拆成病理机制 / 细胞模型 / 标志物 / 多组学 / 检测技术 5 个不重叠维度）：</p>
+        <p>下面是 <code>Future-House/robin</code> 官方示例（老年性耳聋）实际生成的 5 条选实验问题，刚好切成了病理机制、细胞模型、标志物、多组学靶点与检测平台五个不重叠的侧面：</p>
         <ol>
           <li><em>病理机制（34 词）</em>：Identify and characterize the primary cellular and molecular mechanisms contributing to cochlear hair cell senescence and apoptosis in age-related hearing loss, including oxidative stress pathways, mitochondrial dysfunction, pro-inflammatory signaling, and DNA damage responses.</li>
-          <li><em>体外模型对比（36 词）</em>：Survey available in vitro cochlear cell culture models, including immortalized hair cell lines, primary organ of Corti explants, stem-cell-derived inner ear organoids, and co-culture systems, detailing their advantages, limitations, and suitability for mechanistic drug screening assays.</li>
+          <li><em>体外模型（36 词）</em>：Survey available in vitro cochlear cell culture models, including immortalized hair cell lines, primary organ of Corti explants, stem-cell-derived inner ear organoids, and co-culture systems, detailing their advantages, limitations, and suitability for mechanistic drug screening assays.</li>
           <li><em>生物标志物（36 词）</em>：Compile potential phenotypic and molecular biomarkers of early-stage age-related hair cell degeneration measurable in cell culture assays, such as reactive oxygen species levels, mitochondrial membrane potential, synaptic ribbon integrity, apoptotic markers, and key transcription factor expression.</li>
           <li><em>多组学靶点（36 词）</em>：Review bulk and single-cell transcriptomic, proteomic, and metabolomic profiling studies of aged versus young cochlear tissues to identify conserved targets and signaling networks that can serve as readouts in mechanistic high-content cell-based assays.</li>
-          <li><em>高通量检测平台（38 词）</em>：Investigate assay technologies and high-throughput screening platforms suitable for evaluating drug-induced modulation of cochlear hair cell viability and function, including live-cell imaging, electrophysiological assays, high-content imaging, luminescent and fluorescent reporters, and microfluidic culture systems.</li>
+          <li><em>高通量平台（38 词）</em>：Investigate assay technologies and high-throughput screening platforms suitable for evaluating drug-induced modulation of cochlear hair cell viability and function, including live-cell imaging, electrophysiological assays, high-content imaging, luminescent and fluorescent reporters, and microfluidic culture systems.</li>
         </ol>
       </div>
     </details>
 
-    <div class="callout callout-takeaway">
-      <div class="callout-kicker">对科研与细胞治疗智能体的直接启发 · 02 · 照搬“两级独立复查”，但文献存储必须再深一层</div>
-      <p>
-        <strong>值得直接复用</strong>：<mark class="hl">“廉价广度召回 + 昂贵个案独立复查”</mark>是性价比极高的防幻觉结构；把被引频次、期刊质量分级和 ClinicalTrials / Open Targets 直接拼进证据上下文，在自建私有底座时完全可以用 Europe PMC 全文 + Semantic Scholar API + ClinicalTrials v2 REST + Open Targets GraphQL 搭出开源平替。
-      </p>
-      <p>
-        <strong>面向细胞治疗必须补齐的一层</strong>：Robin 的 PaperQA2 归根结底仍输出自然语言综述段落，没有做结构化实验字段拆分。放到免疫细胞治疗（如 NK / CAR-NK / T 细胞）调研中，仅靠文本综述容易踩四个坑——把 <strong>CD107a 脱颗粒等替代指标混同为直接杀伤终点</strong>、同一基因在不同模型中出现<strong>相反结论时只引用一边</strong>、把<strong>小鼠内源受体体系结论直接外推到人源工程细胞</strong>，以及多篇论文复用同一个 <strong>NCT 临床试验或 GSE 数据集时重复计数</strong>。因此在搭建细胞治疗文献记忆框架时，需要在页码溯源之上补齐“按单一实验读出拆条 + 保留阴性与矛盾记录 + 跨物种/通路距离约束 + 队列去重”这层结构化规范。
-      </p>
-    </div>
+    <blockquote class="note-box">
+      <p><strong>放到细胞治疗文献框架里的对照</strong>：Robin 依赖的托管全文库本身是闭源的（Nature 审稿人复现时还遇到过 429 限流），但它的组合思路完全可以用开源接口复现（Europe PMC 全文 + Semantic Scholar 引文与被引 + ClinicalTrials v2 REST + Open Targets GraphQL）。不过需要看清它的天花板：<strong>PaperQA2 传给下游的仍然是自然语言综述段落</strong>。在 NK / CAR-NK / T 细胞治疗调研里，纯文本综述很容易漏掉四类硬伤——把 CD107a 脱颗粒等替代指标混同为直接杀伤终点、同一靶点在不同模型结论相反时只取一边、把小鼠内源受体体系结论直接外推到人源工程细胞，以及多篇论文共享同一个 NCT 临床试验或 GSE 数据集时重复计数。因此在页码溯源之上，细胞治疗方向仍然需要按单一实验读出做结构化拆条。</p>
+    </blockquote>
   </section>
 
-  <!-- ==================== 2. 实验先行与专家排序 ==================== -->
+  <!-- ==================== 3. 先选实验再找药，与零微调排序 ==================== -->
   <section id="sec-rank-zh">
-    <h2>2. 实验先行解耦与零微调专家排序</h2>
+    <h2>3. 先选实验再找药，以及零微调专家排序</h2>
 
-    <h3>2.1 “先选实验、再找药物”（Assay-First）与硬性转化约束</h3>
     <p>
-      传统药物重定位模型习惯直接建立“疾病名 → 候选药列表”的映射，经常推荐出需要长周期动物模型、难以在实验室快速验证的靶点。Robin 在找药之前强制插入独立的实验选型阶段（<code>assays.py</code>），且显式禁止检索具体药物，优先以操作简便、读数快、直接反映核心病理功能为标准，从 10 个备选病理机制中锁死最优体外实验（dAMD 中选中 <strong>RPE 细胞吞噬增强流式检测</strong>）。
-    </p>
-    <p>
-      进入选药阶段（<code>candidates.py</code>）后，系统把这一功能终点固化为硬约束，同时叠加三项面向湿实验落地的规则：限定<strong>单药</strong>（不做复杂联用或特殊制剂）、要求<strong>商业现货可买</strong>（鼓励附带试剂商货号）、并强制 Falcon 查文献核验<strong>靶基因确实在受试细胞中表达</strong>。同期对照中，作者将同等选药提示词交给 OpenAI Deep Research 生成 19 个候选（17 个唯一分子），在原代细胞筛选中 <strong>0/17 命中</strong>，且完全未能召回 ROCK 抑制通路，侧面印证了前置实验约束和 50/50 检索配额的价值。
+      大多数 AI 药物重定位系统拿到疾病名就直接吐一份候选药清单，结果常常推荐出需要复杂动物模型、半年才能出读数的靶点。Robin 在找药之前硬切出一个独立的选实验阶段（<code>assays.py</code>），并且明令禁止检索具体药物，专门按操作简单、读数快、直接测功能终点和病理相关性四个标准，从 10 个候选机制中筛出最适合快速上台的细胞实验——在 dAMD 里锁定为<strong>增强 RPE 细胞吞噬功能的流式检测</strong>（图 2a–b）。
     </p>
 
-    <h3>2.2 零微调专家偏好蒸馏与稀疏 BTL 谱排序</h3>
     <p>
-      面对 30 份长达一两万字符的候选药档案，直接让大模型打 1–10 分容易出现标尺漂移和分数扎堆，而训练专门的奖励模型或跑 RLHF 又缺乏足量专家标注样本。Robin 的解法简洁且非常务实：
+      直到这一步把“验证尺子”定死，系统才进入选药阶段（<code>candidates.py</code>），同时叠加三条面向实验台落地的硬约束：限定<strong>单药</strong>（不做复杂联用或特殊递送制剂）、要求<strong>商业现货可买</strong>，并强制 Falcon 查文献证明<strong>靶基因确实在受试细胞中表达</strong>。同期对照里，作者把同样的候选药生成提示词交给了 OpenAI Deep Research，它产出 19 个候选（17 个唯一分子），送到原代细胞上复筛的结果是 <strong>0/17 命中</strong>，且完全没有召回 ROCK 抑制通路。
     </p>
-    <ul>
-      <li><strong>离线零训练蒸馏评委细则</strong>：先请领域专家对一批真实候选药档案做<strong>两两偏好选择</strong>（只判 A/B 谁更值得上实验台，不打绝对分），再把专家选择交给 <code>Gemini 2.5 Pro Preview</code> 反向总结出一套 5,140 字符的静态评审准则。蒸馏出的决策优先级非常鲜明：<strong>临床与体内证据权重最高 → 已知阴性或失败文献重扣分 → 作用机制直接且明确 → 安全性优先 → 绝不为追求新颖性而牺牲证据与安全</strong>。</li>
-      <li><strong>送评前格式统一</strong>：在进入两两对决前，先用编辑模型把所有 Falcon 档案统一清洗为 <strong>APA 第 7 版引用格式</strong>，尽量减少排版与引用风格差异对评委的干扰。</li>
-      <li><strong>自适应稀疏对决 + BTL 谱排序</strong>：用 <code>Claude 3.7 Sonnet</code> 执行成对裁决——候选数 \(N \le 25\) 时跑全循环赛（10 个实验打满 45 场），\(N > 25\) 时随机抽样上限 <strong>300 场</strong>（把 30 个候选的 \(O(N^2)\) 开销锁在常数预算内），再调用 <code>choix.ilsr_pairwise(..., alpha=0.1)</code> 拟合带对称伪观测先验的 Bradley-Terry-Luce（BTL）模型：</li>
-    </ul>
+
+    <figure class="fig-card">
+      <img id="fig-n2-zh" src="./figs/nature_fig2.png" loading="lazy" alt="Nature 2026 Figure 2: Assay selection, flow cytometry gating by Finch, and Round-1 hit Y-27632" onclick="openLightbox(this.src, this.alt)" title="点击放大查看原图" />
+      <figcaption>
+        <span><strong>图 2（Ghareeb et al., <em>Nature</em> 2026, Fig. 2，CC BY-NC-ND 4.0）</strong>：a 为 Assay-First 流程实际输出（从 dAMD 锁定吞噬流式实验，再推首轮候选）；b 为流式吞噬实验设计；c–e 为 Finch 自主绘制并据以调参的流式圈门散点与直方图（FSC/SSC、单细胞门、DAPI 活细胞门）；f 为首轮命中 ROCK 抑制剂 Y-27632。</span>
+        <span class="fig-actions">
+          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-n2-zh').src, 'Nature 2026 Fig. 2')">放大</button>
+        </span>
+      </figcaption>
+    </figure>
+
+    <p>
+      拿到 30 份长达一两万字符的候选药档案之后，怎么排序是另一个难题。大模型对长文做 1–10 绝对打分很容易标尺漂移，而做 RLHF 微调又缺少足量专家数据。Robin 用了一套零参数训练的办法：先让人类药物研发专家对一批真实档案做<strong>两两偏好选择</strong>（只判 A/B 谁更值得进实验室），再把这些成对选择喂给 <code>Gemini 2.5 Pro Preview</code>，<span class="hl">反向归纳出一套 5,140 字符的静态评审细则</span>固化在提示词里。蒸馏出来的专家优先级非常清晰——临床和体内证据权重最高，已知阴性或失败文献重扣分，作用机制明确且安全性优先，且明确写死不得为了追求新颖性而牺牲证据和安全性。
+    </p>
+
+    <p>
+      正式排序前，程序先将所有 Falcon 档案统一清洗成 <strong>APA 第 7 版引用格式</strong>，尽量消除排版差异干扰；接着由 <code>Claude 3.7 Sonnet</code> 执行稀疏两两对决（候选数 \(N \le 25\) 时打全循环赛，Assay 阶段为 45 场；\(N > 25\) 时随机抽样上限 300 场，将 30 个候选药的 \(O(N^2)\) 开销锁在常数预算内），最后用 <code>choix.ilsr_pairwise(..., alpha=0.1)</code> 拟合带对称伪观测先验的 Bradley-Terry-Luce（BTL）谱排序模型：
+    </p>
 
     <div class="eq-wrap">
       $$\hat{\boldsymbol{\theta}} = \arg\max_{\boldsymbol{\theta} \in \mathbb{R}^N:\ \sum_{i=1}^N \theta_i = 0} \left[ \sum_{(w, l) \in \mathcal{D}} \log \sigma(\theta_w - \theta_l) + \alpha \sum_{i=1}^{N} \sum_{j \neq i} \log \sigma(\theta_i - \theta_j) \right]$$
     </div>
 
     <p>
-      式中 \(\boldsymbol{\theta} \in \mathbb{R}^N\) 是全体候选的全局隐强度向量，\(\mathcal{D} = \{(w, l)\}\) 是评委裁决出的胜负对集合，\(\sigma(z) = (1 + e^{-z})^{-1}\) 将强度差映射为胜率；正则系数 \(\alpha = 0.1\) 相当于在任意两候选间预填 0.1 胜与 0.1 负的对称伪比赛，保证比较图强连通、避免全胜或全败候选的分数发散至 \(\pm\infty\)。在无需微调任何权重的前提下，这套评委与人类专家的 Top-10 重合度达到 <strong>7.25/10</strong>（超过随机水平两倍），相同对局的重复一致性达 <strong>88%</strong>，高于人类专家自身的 <strong>61%</strong>。
+      这里 \(\boldsymbol{\theta} \in \mathbb{R}^N\) 是全体候选的全局隐强度，\(\mathcal{D}\) 是成对胜负集合，\(\sigma(z) = (1 + e^{-z})^{-1}\) 是 Logistic 函数；先验平滑项 \(\alpha = 0.1\) 相当于在任意两候选间预先放入 0.1 胜和 0.1 负的对称伪比赛，用来保证比较图强连通，避免全胜或全败候选的分数发散到 \(\pm\infty\)。不微调任何参数，这套评委与人类专家的 Top-10 候选重合度就达到 <strong>7.25/10</strong>（超过随机水平两倍），相同对局的重复一致性为 <strong>88%</strong>，高于人类专家自身的 <strong>61%</strong>。
     </p>
 
-    <figure class="fig-card">
-      <img id="fig-rag-btl-zh" src="./figs/fig_rag_btl_zh.svg" alt="双速检索纠错与零微调专家蒸馏 BTL 排序机制图" onclick="openLightbox(this.src, this.alt)" title="点击放大查看矢量图" />
-      <figcaption>
-        <span><strong>图 3（核心机制对比图）</strong>：左图展示 50/50 长查询拆解、Crow/Falcon 双速分层及下游独立重查把虚假引用归零的缓冲效应；右图展示专家两两偏好蒸馏为静态细则后，经稀疏两两对决与 BTL 谱排序输出稳定排名的完整链路，并标出源码中的顺序偏差修复点。</span>
-        <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-rag-btl-zh').src, 'Two-Speed RAG & BTL (ZH)')">放大</button>
-          <a class="btn" href="./figs/fig_rag_btl_zh.svg" target="_blank" rel="noopener">SVG</a>
-        </span>
-      </figcaption>
-    </figure>
-
-    <div class="callout callout-takeaway">
-      <div class="callout-kicker">对科研与细胞治疗智能体的直接启发 · 03 · 评委模块可直接搬运，Assay-First 需升级为分级阶梯</div>
-      <p>
-        <strong>直接搬运</strong>：<mark class="hl">“专家成对打标 → 大模型逆向提炼评审细则 → 稀疏两两对决 + BTL 谱排序”</mark>几乎是零成本的专家品味对齐方案，非常适合直接迁移到靶点优先级排序、候选基因扰动筛选或实验方案评审中，而且整套规则以明文可读形式沉淀，方便生物合作方随时审校和迭代。
-      </p>
-      <p>
-        <strong>按场景升级</strong>：Assay-First 在小分子老药新用里非常顺手，但在免疫细胞治疗领域，体内微环境浸润、持久性与脱靶毒性往往无法被单一快测体外表型完全代表。迁移时建议把“单一体外实验锁定”升级为<strong>多层级验证阶梯</strong>（快测体外功能 → 持续压力/共培养抗耗竭 → 体内或类器官验证门控），避免模型把好测的替代指标误当作最终疗效。
-      </p>
-    </div>
-
-    <div class="callout callout-pitfall">
-      <div class="callout-kicker">源码审计避坑 · BTL 赛程未翻转左右呈现顺序</div>
-      <p>
-        正文 Methods 提到用成对锦标赛配合 BTL 来缓解评估偏差，但直接核查开源代码 <code>robin/utils.py</code> 可以发现，生成对局使用的 <code>itertools.combinations(range(n), 2)</code> 始终让小编号排在 Candidate 1、大编号排在 Candidate 2，<strong>并没有对每一对随机交换左右位置</strong>。如果复用这套排序模块，务必在采样后对每对执行 50% 概率随机换序，或对头部候选做双向对决（A vs. B 与 B vs. A 各打一场）以消除位置偏好。
-      </p>
-    </div>
+    <blockquote class="note-box">
+      <p><strong>复用时的一个源码坑</strong>：这套零微调专家蒸馏加 BTL 排序模块非常轻巧，直接拿来做靶点优先级或候选扰动排序都很合适。但核查开源代码 <code>robin/utils.py</code> 时能发现一个疏漏——生成赛程用的 <code>itertools.combinations(range(n), 2)</code> 始终把小编号放在 Candidate 1、大编号放在 Candidate 2，<strong>没有随机翻转左右顺序</strong>。实际复用时，只要对每对采样结果按 50% 概率互换顺序（或对头部候选做双向对决），就能补齐位置偏差防护。</p>
+    </blockquote>
   </section>
 
-  <!-- ==================== 3. Finch 视觉闭环与实证 ==================== -->
+  <!-- ==================== 4. 看图圈门、多轨迹共识与原代验证 ==================== -->
   <section id="sec-finch-zh">
-    <h2>3. Finch 视觉闭环分析与 dAMD 两轮实证</h2>
+    <h2>4. 看图圈门、多轨迹共识与永生化/原代细胞反差</h2>
 
-    <h3>3.1 “看图写代码”的沙箱循环与 8 轨迹二阶共识</h3>
     <p>
-      大多数 AI 科学发现系统只停在“写文献综述”，真正卡住闭环的是湿实验原始数据的自主解析——流式细胞术圈门边界、RNA-seq 差异表达过滤阈值都存在很强的分析者自由度，单跑一次脚本很容易漂移。数据分析代理 <strong>Finch</strong> 用了三个非常实用的工程设计来稳住这一步：
+      前面提到的文献检索和排序都还在“出主意”阶段，真正让 Robin 形成闭环的是数据分析代理 <strong>Finch</strong>。实验生物学数据（流式 <code>.FCS</code>、RNA-seq 计数表）不存在唯一标准脚本，不同分析者的圈门边界和显著性阈值都会波动。Finch 把生信容器（<code>BixBench-env:v1.0</code>）里的工具集收得很窄，只开放 <code>edit_cell</code>、<code>list_workdir</code> 和 <code>submit_answer</code> 三个工具，并且强制报错时按索引原地覆写旧单元格，避免失败代码不断追加把上下文撑爆。
     </p>
-    <ul>
-      <li><strong>极简工具集 + 原地修改报错单元格</strong>：运行在预装 R/Python 生信包的固定容器（<code>BixBench-env:v1.0</code>）中，只开放 <code>edit_cell</code>、<code>list_workdir</code> 和 <code>submit_answer</code> 三个工具，并强制修改报错时按索引原地覆写旧单元格，避免反复追加失败代码撑爆上下文。</li>
-      <li><strong>代码-视觉闭环自检（<code>notebook_env.py</code>）</strong>：<mark class="hl">每次执行完 Jupyter 单元格，环境不仅返回文本日志，还会把生成的散点图与诊断图 PNG 直接作为多模态图像输入回传给 <code>Claude 3.7 Sonnet</code></mark>。在流式分析中，Finch 先用 R 包 <code>flowMeans</code> 粗聚类，画完 FSC/SSC 与 DAPI 图后自己“看图”判断碎片与死细胞边界、微调阈值，并被提示词强制要求在全部 3 个 DMSO 对照孔上核验圈门比例是否一致，不一致则回头重调。</li>
-      <li><strong>8 条并行轨迹 + 第 9 条二阶共识代理</strong>：顺应生信分析的固有随机性，同一份原始数据并行拉起 <strong>8 条互不通信的独立 Finch 轨迹</strong>（每条最多 30 步、超时 15 分钟），各自输出独立 CSV 后，再由第 9 条共识代理执行跨轨迹 Meta 合并（流式合并显著性、RNA-seq 统计跨轨迹基因检出一致率并筛出超 50% 轨迹一致的稳健信号），把单次波动转化为稳定投票共识。</li>
-      <li><strong>轻量非参数跨轮状态交接</strong>：跨轮次没有引入复杂向量记忆库，而是把最终 <code>consensus_results.csv</code> 渲染成轻量 HTML 表格交回 <code>o4-mini</code>，拆出<strong>已测药物、定量结果、机制假说和待解问题</strong>四部分摘要，一面触发支线机制实验提议，一面拼接大写硬指令 <code>DO NOT SUGGEST THESE DRUGS AGAIN</code> 注入次轮选药。</li>
-    </ul>
+
+    <p>
+      源码 <code>notebook_env.py</code> 里藏着一个正文只一笔带过、但工程上非常漂亮的细节：<span class="hl">Finch 每跑完一段代码，环境都会把生成的散点图和直方图 PNG 直接作为多模态图像回传给 <code>Claude 3.7 Sonnet</code></span>。因此在流式分析中，Finch 会先用 R 包 <code>flowMeans</code> 粗聚类，画完 FSC/SSC、单细胞门和 DAPI 图（正是图 2c–e 看到的这三张）后自己“看图”微调碎片和死细胞边界，并按提示词要求在全部 3 个 DMSO 对照孔上核验圈门比例是否一致，不一致就回头改代码。
+    </p>
+
+    <p>
+      面对生信脚本的随机性，Robin 没有指望单次运行完美，而是把同一份原始数据并行丢给 <strong>8 条互不通信的独立 Finch 轨迹</strong>（每条最多 30 步、超时 15 分钟），各自吐出结果 CSV 后，再起第 9 条共识代理做跨轨迹 Meta 合并。图 3c 展示的就是 Bulk RNA-seq 里的跨轨迹一致率——最终靠超过 50% 轨迹一致的共识信号，在首轮命中药 Y-27632 处理的 RPE 细胞中查出脂质外排泵基因 <strong><code>ABCA1</code> 显著上调 3 倍</strong>（调整后 \(P = 2.13 \times 10^{-83}\)，图 3b）。
+    </p>
 
     <figure class="fig-card">
-      <img id="fig-finch-zh" src="./figs/fig_finch_zh.svg" alt="Finch 视觉反馈圈门与 8 轨迹二阶共识数据流图" onclick="openLightbox(this.src, this.alt)" title="点击放大查看矢量图" />
+      <img id="fig-n3-zh" src="./figs/nature_fig3.png" loading="lazy" alt="Nature 2026 Figure 3: Follow-up Bulk RNA-seq analysis, ABCA1 discovery, and multi-trajectory concordance" onclick="openLightbox(this.src, this.alt)" title="点击放大查看原图" />
       <figcaption>
-        <span><strong>图 4（Finch 数据闭环拆解）</strong>：原始湿实验文件并行进入 8 个带 PNG 视觉回传的 Jupyter 沙箱，经第 9 条共识代理消解分析随机性，再以轻量 HTML 摘要同时驱动支线 Bulk RNA-seq 与次轮老药筛选。</span>
+        <span><strong>图 3（Ghareeb et al., <em>Nature</em> 2026, Fig. 3，CC BY-NC-ND 4.0）</strong>：a 为首轮分析后自主提议补做 RNA-seq 的文本记录；b 为 Finch 自主绘制的差异表达火山图（标出 <code>ABCA1</code>）；c 为 8 条独立轨迹之间差异基因检出一致率堆叠柱状图；d 为 GO 通路富集结果。</span>
         <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-finch-zh').src, 'Finch Consensus Loop (ZH)')">放大</button>
-          <a class="btn" href="./figs/fig_finch_zh.svg" target="_blank" rel="noopener">SVG</a>
+          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-n3-zh').src, 'Nature 2026 Fig. 3')">放大</button>
         </span>
       </figcaption>
     </figure>
 
-    <h3>3.2 dAMD 两轮干湿闭环全过程（交互切换查看每轮分工）</h3>
-    <p>点击下方三个阶段标签，可以对照每一轮里 AI 自主产出了什么、人工接手做了什么、以及湿实验给出了怎样的量化反馈：</p>
+    <p>
+      跨轮次交接的做法同样克制到极致：没有复杂向量记忆库，只是把共识表 <code>consensus_results.csv</code> 转成轻量 HTML 表格交回 <code>o4-mini</code>，抽出已测药物、定量趋势、机制假说和待解问题四段文字，在末尾硬拼一句 <code>DO NOT SUGGEST THESE DRUGS AGAIN</code> 塞进第二轮选药。顺着首轮 ROCK 抑制的线索，Robin 在第二轮筛出了日本已获批的青光眼临床药 <strong>Ripasudil</strong>。
+    </p>
 
-    <div class="round-tabs" data-tabgroup="damd-zh">
-      <div class="round-tab-bar">
-        <button type="button" class="round-tab-btn active" onclick="switchTab('damd-zh', 0, this)">阶段 0 · 选定体外实验</button>
-        <button type="button" class="round-tab-btn" onclick="switchTab('damd-zh', 1, this)">第 1 轮 · Y-27632 与 RNA-seq</button>
-        <button type="button" class="round-tab-btn" onclick="switchTab('damd-zh', 2, this)">第 2 轮 · Ripasudil 与 KL001</button>
-      </div>
-      <div class="round-panel active">
-        <div class="round-grid">
-          <div class="round-cell">
-            <div class="round-cell-title">输入与 AI 自主执行</div>
-            <p>仅输入疾病名 <code>dry age-related macular degeneration</code>。Crow 并发跑 5 条病理查询（约 151 篇文献）→ <code>o4-mini</code> 提 10 个细胞实验方案（屏蔽具体药物）→ Crow 写 10 份可行性简报 → 45 场 BTL 全循环赛排序。</p>
-          </div>
-          <div class="round-cell result-cell">
-            <div class="round-cell-title">产出与下一阶段约束</div>
-            <p>排名第 1 的方案为<strong>增强 RPE 细胞吞噬功能的流式细胞术检测</strong>。系统将其凝练为一句无歧义的靶向目标，锁死为后续选药阶段的硬约束。</p>
-          </div>
-        </div>
-      </div>
-      <div class="round-panel">
-        <div class="round-grid">
-          <div class="round-cell">
-            <div class="round-cell-title">选药、湿实验与 Finch 解析</div>
-            <p>Crow 跑 10 条 50/50 调研（约 400 篇文献）→ Falcon 逐一深挖 30 个候选药 → 300 场 BTL 排序。<strong>人类挑出前排药物并完成 ARPE-19 细胞流式实验</strong>，将原始 <code>.FCS</code> 交回 Finch（8+1 轨迹）自主圈门与统计。</p>
-          </div>
-          <div class="round-cell result-cell">
-            <div class="round-cell-title">实测命中与支线机制发现</div>
-            <p>ROCK 抑制剂工具药 <strong>Y-27632</strong> 将 RPE 吞噬显著提升 <strong>1.61×</strong>。Robin 据此自主提议对 Y-27632 处理细胞补做 Bulk RNA-seq；人类完成测序与 HISAT2/<code>featureCounts</code> 比对计数后，Finch 自主差异分析发现脂质外排泵基因 <strong><code>ABCA1</code> 上调 3 倍</strong>（调整后 \(P = 2.13 \times 10^{-83}\)）。</p>
-          </div>
-        </div>
-      </div>
-      <div class="round-panel">
-        <div class="round-grid">
-          <div class="round-cell">
-            <div class="round-cell-title">洞察回注与次轮复筛</div>
-            <p>HTML 四部分摘要连同“禁止再推荐已测药”硬指令注入次轮选药，顺着 ROCK 抑制与吞噬调节线索再生成 30 个新候选。<strong>人类选取 10 个新药先测 ARPE-19，再将两轮汇总的 19 个候选送上 60 岁以上老年供者原代人 RPE-SCs + 牛视杆外节（ROS）复筛</strong>。</p>
-          </div>
-          <div class="round-cell result-cell">
-            <div class="round-cell-title">转化级命中与细胞系反差</div>
-            <p>日本已获批的青光眼临床药 <strong>Ripasudil</strong> 在 ARPE-19 中达 <strong>1.89×</strong>（人工复核 1.75×），在原代 RPE-SCs 中 \(\mathrm{EC}_{50} = 0.106\ \mu\mathrm{M}\)，较 Y-27632（\(75.70\ \mu\mathrm{M}\)）效价高 <strong>713 倍</strong>；此外，在 ARPE-19 中完全阴性（1.01×）的昼夜节律调节剂 <strong>KL001</strong> 在原代细胞中跃升为显著命中（<strong>1.43×</strong>）。</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <p>
+      图 4 下半部分的实验对照其实比摘要里写的更有启发。在永生化细胞系 ARPE-19 里，Ripasudil 将吞噬提升 1.89 倍（人工复核 1.75 倍），半效浓度比工具药 Y-27632 高 2.5 倍，而昼夜节律调节剂 <strong>KL001</strong> 完全是阴性（1.01 倍，图 4b–c）。但当团队把两轮汇总的 19 个候选换到更贴近真实生理状态的 <strong>60 岁以上老年供者原代人 RPE-SCs + 牛视杆外节（ROS）</strong>模型复筛时，Ripasudil 的效价优势陡然拉大到 <strong>713 倍</strong>（\(\mathrm{EC}_{50} = 0.106\ \mu\mathrm{M}\) vs. \(75.70\ \mu\mathrm{M}\)），原本在细胞系里阴性的 KL001 也跃升为显著命中（1.43 倍，图 4d–e）。这恰恰提醒了 Assay-First 的双面性：快测细胞系很适合把首轮探索跑起来，但如果不在关键节点切换到原代或更接近体内的模型，很容易误杀真正有效的候选。
+    </p>
 
     <figure class="fig-card fig-medium">
-      <img id="fig-nature4-zh" src="./figs/nature_fig4.png" loading="lazy" alt="Nature 2026 Figure 4: Ripasudil and KL001 experimental validation" onclick="openLightbox(this.src, this.alt)" title="点击全屏查看 Nature 原图" />
+      <img id="fig-n4-zh" src="./figs/nature_fig4.png" loading="lazy" alt="Nature 2026 Figure 4: Ripasudil and KL001 validation in ARPE-19 and primary human RPE-SCs" onclick="openLightbox(this.src, this.alt)" title="点击放大查看原图" />
       <figcaption>
-        <span><strong>图 5（论文原图，Ghareeb et al., <em>Nature</em> 2026, Fig. 4，CC BY-NC-ND 4.0）</strong>：次轮实验验证。a 为首轮洞察回注后生成 Ripasudil 假说的原文片段；b–c 为永生化 ARPE-19 细胞筛选及量效曲线（效价 2.5×）；d–e 为老年原代人 RPE-SCs 复筛及量效曲线——Ripasudil 效价拉大至 <strong>713×</strong>，且在永生化细胞中阴性的 KL001 在原代细胞中成为显著命中，直观说明了“快测细胞系”与“原代生理模型”之间的差异。</span>
+        <span><strong>图 4（Ghareeb et al., <em>Nature</em> 2026, Fig. 4，CC BY-NC-ND 4.0）</strong>：a 为首轮洞察回注后提出 Ripasudil 的原文摘录；b–c 为永生化 ARPE-19 筛选与量效曲线（效价 2.5×）；d–e 为老年原代人 RPE-SCs 复筛与量效曲线（Ripasudil 效价拉大至 713×，KL001 从阴性转为显著命中）。</span>
         <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-nature4-zh').src, 'Nature 2026 Fig. 4')">放大</button>
+          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-n4-zh').src, 'Nature 2026 Fig. 4')">放大</button>
         </span>
       </figcaption>
     </figure>
 
-    <div class="callout callout-takeaway">
-      <div class="callout-kicker">对科研与细胞治疗智能体的直接启发 · 04 · 视觉闭环圈门 + 多轨迹共识极适合迁移到流式与组学管线</div>
-      <p>
-        在 NK / T 细胞研发里，流式细胞术（检测 CAR 表达率、脱颗粒、活化与耗竭标志物）和转录组分析是最高频的日常瓶颈。Finch 把<mark class="hl">“写代码 → 画诊断图 → 多模态模型看图校验对照孔 → 原地改代码重跑”</mark>封装成标准容器环境，再叠加多轨迹共识，能够非常直接地迁移到免疫细胞表型流式和 Perturb-seq / scRNA-seq 自动化分析中。
-      </p>
-    </div>
-
-    <div class="callout callout-pitfall">
-      <div class="callout-kicker">实证边界提醒 · Finch 目前尚未做到模态无关，BixBench 基线也不算严苛</div>
-      <p>
-        核对开源源码与 30 页公开审稿档案需要注意两点：第一，<code>robin/prompts.py</code> 的流式分析指令里直接写死了荧光通道名（<code>Alexa Fluor 647</code>）和指定 R 包（<code>flowMeans</code>），而且 RNA-seq 前期比对计数由人工完成，迁移到多色免疫流式或单细胞测序时必须把这些特化指令抽成可配置的模态模板；第二，正文在 BixBench（170 题）上报道 Finch 准确率 <strong>22.8%</strong>（统计子集 47.9%、多步生信管线仅 15.3%），但对照基线是<strong>无工具纯文本模型（1.6%）</strong>，只证明了“能读文件写代码优于盲答”，尚未在同等沙箱权限基线上证明 Finch 专用框架本身的额外增益。
-      </p>
-    </div>
+    <p>
+      同样需要冷静看清 Finch 目前的局限：翻看 <code>robin/prompts.py</code> 可以看到，流式分析指令里直接写死了具体的荧光通道（<code>Alexa Fluor 647</code>）和 R 包（<code>flowMeans</code>），RNA-seq 的 HISAT2 比对与 <code>featureCounts</code> 计数也仍由人工完成，距离真正的模态无关还差一步；此外，正文在 BixBench（170 题）上报道 Finch 准确率 22.8%（统计子集 47.9%、多步生信管线 15.3%），但对照基线是无工具纯文本 Sonnet 3.7（1.6%），这只能说明“能读文件写代码远好于盲答”，并未在同等沙箱权限下单独证明 Finch 框架自身的边际增益。
+    </p>
   </section>
 
-  <!-- ==================== 4. 迁移清单与适用边界 ==================== -->
-  <section id="sec-adopt-zh">
-    <h2>4. 迁移清单与适用边界：对 AI4Bio 与细胞治疗系统的启发</h2>
+  <!-- ==================== 5. 对我们的启发与边界 ==================== -->
+  <section id="sec-takeaway-zh">
+    <h2>5. 对我们自己做 AI4Bio 与细胞治疗系统的启发与边界</h2>
 
     <p>
-      把上面七个模块放回真实研发场景里审视，Robin 最擅长同时满足三个条件的任务：<strong>（1）线索已散落在公开跨学科文献里的组合发现</strong>（老药新用往往因知识孤岛滞后 5–22 年）；<strong>（2）存在便宜、周期短、可直接量化读数的体外细胞功能实验</strong>；<strong>（3）湿实验产出为标准流式或组学数据</strong>。
+      把 dAMD 这个具体病例抽离出来，Robin 真正跑顺的是同时满足三个前提的场景：线索已经散落在公开跨学科文献里（原文举了多款老药新用滞后 5–22 年的例子）；实验室存在便宜、周期短、可直接量化读数的体外细胞功能实验；湿实验产出是流式或测序这类适合 R/Python 批量分析的标准数据。
     </p>
+
     <p>
-      如果我们要把这篇工作的经验落到自己的 AI4Bio 文献记忆框架或细胞治疗科研智能体上，下面这张<strong>三层迁移清单</strong>可以直接作为架构选型参考：
+      落到我们自己正在推进的生物医学文献记忆、细胞治疗研发智能体和实验分析管线上，这篇工作拆完之后，可以直接区分成<strong>能拿来就用的部分</strong>、<strong>必须改造的部分</strong>和<strong>不该硬套的部分</strong>：
     </p>
 
     <div class="tbl-wrap">
       <div class="tbl-bar">
-        <span>表 1 · Robin 设计拆解与向 AI4Bio / 细胞治疗系统迁移的三层清单</span>
-        <button type="button" class="btn" onclick="copyTable('tbl-adopt-zh', this)">复制表格</button>
+        <span>表 1 · Robin 核心做法拆解与向 AI4Bio / 细胞治疗迁移的判断</span>
+        <button type="button" class="btn" onclick="copyTable('tbl-zh-1', this)">复制表格</button>
       </div>
-      <table id="tbl-adopt-zh">
+      <table id="tbl-zh-1">
         <thead>
           <tr>
-            <th style="width:110px;">迁移建议</th>
-            <th style="width:175px;">Robin 具体做法</th>
-            <th>迁移价值、必需修补或适用边界</th>
+            <th style="width:180px;">Robin 具体做法</th>
+            <th style="width:110px;">迁移判断</th>
+            <th>实操要点与需要补齐的缺口</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">直接复用</span></td>
-            <td><strong>顶层固定流程 + 底层局部自主</strong></td>
-            <td>宏观科研步骤锁死为强类型确定性编排，仅把多步自由探索权留给文献检索与代码沙箱，避免多智能体自由路由跑偏和失控开销。</td>
+          <tr class="row-focus">
+            <td><strong>顶层固定四步 + 底层局部自主</strong></td>
+            <td>直接借鉴</td>
+            <td>宏观科研步骤写死为确定性状态机，把探索权集中在文献核查与容器编程，稳定性和成本都更可控。</td>
           </tr>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">直接复用</span></td>
+          <tr class="row-focus">
             <td><strong>双速检索 + 下游独立复查</strong></td>
-            <td>广度代理（Crow）铺背景、深度代理（Falcon）逐个独立重查原文并交叉查 ClinicalTrials / Open Targets，把终稿虚假引用压回 0%。</td>
+            <td>直接借鉴</td>
+            <td>先广度铺背景、再逐个候选独立重查原文和临床/靶点库，是压低终稿虚假引用最省钱的防火墙。</td>
           </tr>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">直接复用</span></td>
-            <td><strong>页码级切片 + 来源质量标签</strong></td>
-            <td>直接索引全文 PDF 页码坐标，配合 RCS 重排摘要并绑定被引数、期刊分级与掠夺性期刊警示，全流程结果透明存本地文本/CSV。</td>
+          <tr class="row-focus">
+            <td><strong>页码级索引 + 来源质量标签</strong></td>
+            <td>直接借鉴</td>
+            <td>索引全文 PDF 精确页码并附被引数、期刊分级与掠夺性警示；自建时可用 Europe PMC + Semantic Scholar + ClinicalTrials + Open Targets 替代闭源托管库。</td>
           </tr>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">直接复用</span></td>
+          <tr class="row-focus">
             <td><strong>零微调专家蒸馏 + 稀疏 BTL</strong></td>
-            <td>离线采集少量专家成对选择，反推可读静态评审细则，再跑稀疏两两比较与 BTL 排序；<strong>复用时务必补上 50% 随机翻转 A/B 顺序</strong>。</td>
+            <td>直接借鉴</td>
+            <td>少量专家两两选择反推明文评审细则，适合靶点或候选扰动排序；复用时务必补上 50% 随机交换 A/B 顺序以消除位置偏差。</td>
           </tr>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">直接复用</span></td>
-            <td><strong>视觉闭环编码 + 多轨迹共识</strong></td>
-            <td>把流式散点图 PNG 直接回传多模态模型看图校验对照孔，再以多轨迹 Meta 投票消解生信脚本随机性，高度适配流式与组学分析。</td>
-          </tr>
-          <tr>
-            <td><span class="tier-badge tier-adapt">升级后用</span></td>
-            <td><strong>文献证据颗粒度（综述 vs. 结构化记录）</strong></td>
-            <td>Robin 仍以自然语言综述传递证据。在细胞治疗调研中必须升级为<strong>单条实验级结构化记录</strong>：分开记录替代指标与直接杀伤终点、显式保留阴性与矛盾结论、阻止鼠源结论直接外推人源，并对共享 NCT / GSE 队列去重。</td>
+          <tr class="row-focus">
+            <td><strong>PNG 视觉反馈 + 多轨迹共识</strong></td>
+            <td>直接借鉴</td>
+            <td>看图微调流式圈门 + 对照孔一致性校验 + 8 轨迹投票，非常适合迁移到 NK / T 细胞流式表型和组学分析；需先把硬编码通道抽成可配置模板。</td>
           </tr>
           <tr>
-            <td><span class="tier-badge tier-adapt">升级后用</span></td>
-            <td><strong>Assay-First 单实验锁定</strong></td>
-            <td>细胞治疗疗效与毒性高度依赖体内持久性与浸润，单靠快测体外表型易失真（本文 KL001 在 ARPE-19 阴性、原代细胞阳性已是缩影）。需升级为<strong>快测体外 → 压力共培养 → 体内验证</strong>的分级验证阶梯。</td>
+            <td><strong>纯文本综述传递文献证据</strong></td>
+            <td>需结构化升级</td>
+            <td>细胞治疗不能只靠段落综述，必须拆到单条实验读出，显式区分替代指标与直接杀伤、保留相反/阴性结论、阻断鼠源到人源直接外推并对共享 NCT/GSE 队列去重。</td>
           </tr>
           <tr>
-            <td><span class="tier-badge tier-adapt">升级后用</span></td>
-            <td><strong>Finch 分模态分析指令</strong></td>
-            <td>源码中流式荧光通道与 R 包高度硬编码，RNA-seq 比对仍靠人工。迁移至多色免疫流式或 scRNA-seq 需抽离为可配置模态模板并补齐前端质控预处理。</td>
+            <td><strong>单一 Assay-First 目标锁死</strong></td>
+            <td>需分级升级</td>
+            <td>免疫细胞疗效和毒性高度依赖体内微环境与持久性，不能只锁死单一快测体外表型，应改为“体外快测 → 压力共培养 → 体内或类器官”分级验证阶梯。</td>
           </tr>
           <tr>
-            <td><span class="tier-badge tier-stop">暂不套用</span></td>
-            <td><strong>从头分子 / 受体工程与复杂体内微环境</strong></td>
-            <td>Robin 硬性限定只推<strong>商业现货单药</strong>，不做新分子或 CAR/TCR 结构域生成，也不适用于缺乏可靠体外替代实验、或高度依赖私有未公开数据的场景。</td>
+            <td><strong>仅推商业现货单药</strong></td>
+            <td>明确边界</td>
+            <td>Robin 不覆盖从头分子生成、CAR/TCR 受体结构域设计、复杂联合治疗，也不适合重度依赖未公开内部数据或非标仪器的任务。</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <p>
+      总体看下来，Robin 最有启发的地方恰恰不是“多智能体自主涌现”，而是它非常诚实地把开放式科研发现拆解成了<strong>证据可逐页核查、搜索范围贴合实验条件、且能借助湿实验数据闭环迭代</strong>的一套务实工程。它证明了在有明确体外读数的领域里，把确定性流程、两级文献核查、零微调偏好排序和视觉闭环生信分析拼在一起，已经能跑出非平凡的真实发现；同时也用 KL001 的细胞系反差和 Finch 的硬编码提示词，帮我们提前标出了往细胞治疗等更复杂生物体系推进时真正要补的课。
+    </p>
+
     <div class="tbl-wrap">
       <div class="tbl-bar">
-        <span>表 2 · Robin 论文实跑配置与开源默认配置速查对照</span>
-        <button type="button" class="btn" onclick="copyTable('tbl-cfg-zh', this)">复制表格</button>
+        <span>表 2 · 附：论文实跑配置与开源默认配置备忘</span>
+        <button type="button" class="btn" onclick="copyTable('tbl-zh-2', this)">复制表格</button>
       </div>
-      <table id="tbl-cfg-zh">
+      <table id="tbl-zh-2">
         <thead>
           <tr>
-            <th style="width:130px;">维度</th>
-            <th style="width:170px;">组件 / 参数</th>
-            <th>论文实跑配置（<code>robin_full.ipynb</code>）</th>
+            <th style="width:130px;">配置项</th>
+            <th>论文实跑（<code>robin_full.ipynb</code>）</th>
             <th>开源默认值（<code>configuration.py</code>）</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>核心规模</strong></td>
             <td>查询 / 实验 / 候选数</td>
-            <td><code>num_queries=5</code>（选药翻倍为 10）、<code>num_assays=10</code>、<code>num_candidates=30</code></td>
+            <td><code>num_queries=5</code>（选药 10 条）、<code>num_assays=10</code>、<code>num_candidates=30</code></td>
             <td>3 / 3 / 5</td>
           </tr>
           <tr>
-            <td><strong>模型分工</strong></td>
-            <td>规划 / 评委 / 蒸馏</td>
+            <td>模型分工</td>
             <td><code>o4-mini</code> 规划起草；<code>Claude 3.7 Sonnet</code> 评审与 Finch；<code>Gemini 2.5 Pro</code> 离线蒸馏</td>
             <td>默认复用单一 <code>llm_client</code>，需手动指定评委</td>
           </tr>
           <tr>
-            <td><strong>BTL 赛程</strong></td>
-            <td>两两对决与正则</td>
+            <td>BTL 对局与正则</td>
             <td>Assay 全循环 45 场；候选药随机抽 300 场（满场 435 场）；<code>alpha=0.1</code></td>
             <td>上限 300 场，<code>seed=621</code>，并发上限 100</td>
           </tr>
           <tr>
-            <td><strong>Finch 预算</strong></td>
-            <td>轨迹数与执行步数</td>
-            <td><strong>8 条</strong>并行独立轨迹 + <strong>1 条</strong>共识轨迹；单轨迹 <code>max_steps=30</code>，15 min 超时</td>
+            <td>Finch 轨迹预算</td>
+            <td>8 条独立轨迹 + 1 条共识轨迹；单轨迹 <code>max_steps=30</code>，15 min 超时</td>
             <td><code>PARALLEL_ANALYSIS=5</code> + 1 条共识</td>
           </tr>
           <tr>
-            <td><strong>时效与成本</strong></td>
-            <td>文献量与估算费用</td>
+            <td>规模与成本估算</td>
             <td>约 551 篇 / ~30 min，单轮认知耗时 &lt; 2 h；按 45 Crow + 30 Falcon 估算约 US$10.76</td>
             <td>未计入 Finch、纯文本 <code>o4-mini</code> 与湿实验成本</td>
           </tr>
         </tbody>
       </table>
     </div>
-
-    <div class="callout callout-note">
-      <div class="callout-kicker">一句话总结</div>
-      <p>
-        Robin 的学术价值不在于提出新的底层大模型，而在于把开放式科研发现拆解成一套<strong>证据可逐页核查、搜索范围贴合实验条件、且能借助湿实验数据闭环迭代</strong>的半自主研究框架。读透它的工程取舍后，最值得带走的正是那五个已经跑通的低成本模块，以及对它未覆盖边界的清醒判断。
-      </p>
-    </div>
   </section>
 
-  <!-- ==================== 5. 参考资料 ==================== -->
+  <!-- ==================== 参考资料 ==================== -->
   <section id="sec-refs-zh">
-    <h2>5. 参考资料与源码索引</h2>
+    <h2>参考资料</h2>
     <ul>
-      <li>Ghareeb, A. E., Chang, B., Mitchener, L., et al. (2026). <a href="https://www.nature.com/articles/s41586-026-10652-y" target="_blank" rel="noopener">A multi-agent system for automating scientific discovery</a>. <em>Nature</em>, 655, 497–505. DOI: <code>10.1038/s41586-026-10652-y</code>（含 30 页公开 Peer Review File V0–V2）。</li>
-      <li>FutureHouse 开源仓库：<a href="https://github.com/Future-House/robin" target="_blank" rel="noopener">Future-House/robin</a>（含 <code>assays.py</code>、<code>candidates.py</code>、<code>analyses.py</code>、<code>prompts.py</code>、<code>utils.py</code> 及官方示例输出）；<a href="https://github.com/Future-House/paper-qa" target="_blank" rel="noopener">Future-House/paper-qa</a>；<a href="https://github.com/Future-House/finch" target="_blank" rel="noopener">Future-House/finch</a>。</li>
+      <li>Ghareeb, A. E., Chang, B., Mitchener, L., et al. (2026). <a href="https://www.nature.com/articles/s41586-026-10652-y" target="_blank" rel="noopener">A multi-agent system for automating scientific discovery</a>. <em>Nature</em>, 655, 497–505. DOI: <code>10.1038/s41586-026-10652-y</code>（及公开 Peer Review File V0–V2）。</li>
+      <li>开源代码：<a href="https://github.com/Future-House/robin" target="_blank" rel="noopener">Future-House/robin</a>、<a href="https://github.com/Future-House/paper-qa" target="_blank" rel="noopener">Future-House/paper-qa</a>、<a href="https://github.com/Future-House/finch" target="_blank" rel="noopener">Future-House/finch</a>。</li>
       <li>Skarlinski, M. D., Cox, S., Laurent, J. M., et al. (2024). <a href="https://arxiv.org/abs/2409.13740" target="_blank" rel="noopener">Language agents achieve superhuman synthesis of scientific knowledge</a> (PaperQA2).</li>
-      <li>Maystre, L., &amp; Grossglauser, M. (2015). Fast and accurate inference of Plackett–Luce models (ILSR / <code>choix</code>). <em>NeurIPS 2015</em>.</li>
-      <li><em>版权说明</em>：图 2 与图 5 未经修改直接引用自 Ghareeb et al., <em>Nature</em> (2026)，遵循原论文 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> 开源许可；图 1、图 3 与图 4 为本文原创矢量拆解图。</li>
+      <li>Maystre, L., &amp; Grossglauser, M. (2015). Fast and accurate inference of Plackett–Luce models. <em>NeurIPS 2015</em>.</li>
+      <li><em>图件说明</em>：文中图 1–4 均未经修改直接引用自 Ghareeb et al., <em>Nature</em> (2026)，遵循原论文 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> 许可。</li>
     </ul>
   </section>
 </div>
@@ -1239,456 +905,287 @@ relevant scientific information that may help with assay development.</pre>
 <div class="lang-en">
   <div class="post-header">
     <div class="post-meta">[Dec. 2026] &nbsp;·&nbsp; Xinting Hu &nbsp;·&nbsp; AI4Science · Scientific Agents · Drug Repurposing · Cell Therapy</div>
-    <h1>Dissecting Robin (Nature 2026): Engineering Trade-Offs in Semi-Autonomous Scientific Agents and What Transfers to AI4Bio &amp; Cell Therapy</h1>
+    <h1>Reading Robin (Nature 2026): What Actually Works Beneath the "AI Scientist" Framing</h1>
     <p class="post-lead">
-      Stripping away the "AI Scientist" framing, this post audits Ghareeb et al. (<em>Nature</em>, 2026) across the main paper, Methods, open Peer Review File, and the <code>Future-House/robin</code> source code. <mark class="hl">Amber highlight callouts</mark> mark the exact architectural choices worth transferring into biomedical literature-memory frameworks, cell-therapy agents, and wet-lab analysis pipelines—alongside two code-level pitfalls and clear paradigm boundaries.
+      A code-grounded reading note on Ghareeb et al. (<a href="https://www.nature.com/articles/s41586-026-10652-y" target="_blank" rel="noopener"><em>Nature</em>, 2026</a>), cross-checking the main paper, Methods, open Peer Review File, and <a href="https://github.com/Future-House/robin" target="_blank" rel="noopener"><code>Future-House/robin</code></a>—with a focus on what genuinely transfers to AI4Bio literature memory and cell-therapy systems.
     </p>
-    <div class="paper-links">
-      <a href="https://www.nature.com/articles/s41586-026-10652-y" target="_blank" rel="noopener">Nature 2026 Paper</a>
-      <a href="https://github.com/Future-House/robin" target="_blank" rel="noopener">GitHub: Future-House/robin</a>
-      <a href="https://github.com/Future-House/paper-qa" target="_blank" rel="noopener">PaperQA2</a>
-      <a href="#sec-adopt-en">Jump to Adoption Matrix</a>
-    </div>
   </div>
 
-  <!-- 4-KPI Strip -->
-  <div class="kpi-strip">
-    <div class="kpi-item">
-      <div class="kpi-val">551 papers / 30m</div>
-      <div class="kpi-desc">Typical literature synthesis scale; core search cost ~$10.76</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val teal">0% vs. 44.5%</div>
-      <div class="kpi-desc">Hallucinated reference rate: Crow / Falcon vs. bare <code>o4-mini</code></div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val accent">7.25 / 10</div>
-      <div class="kpi-desc">Zero-training judge Top-10 match with experts (88% vs. 61% consistency)</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val">713× potency</div>
-      <div class="kpi-desc">Round-2 hit Ripasudil vs. Y-27632 in primary geriatric human RPE-SCs</div>
-    </div>
-  </div>
+  <p>
+    Whenever a high-profile paper announces an autonomous system for scientific discovery, the fastest way to learn anything real is to skip the abstract and open Methods alongside the GitHub repository. FutureHouse's <strong>Robin</strong> (<em>Nature</em>, 2026, Vol. 655, pp. 497–505) rewards that kind of reading. It introduces no new foundation model; instead, it makes a series of notably conservative engineering trade-offs. Precisely because those choices are concrete and verifiable in code, they offer clear lessons for building biomedical and cell-therapy research agents—and clear boundaries on where this paradigm stops.
+  </p>
 
-  <!-- Editorial TL;DR Takeaway Box -->
-  <div class="callout callout-takeaway">
-    <div class="callout-kicker">Reader's Shortcut · Four Design Patterns Most Worth Borrowing</div>
-    <p>If you are building AI4Bio or cell-therapy scientific agents and only have two minutes, focus on these four empirically validated patterns:</p>
-    <ul>
-      <li><strong>Deterministic top-level flow, local sub-agent autonomy</strong> (<a href="#sec-scope-en">Section 0</a>): Lock predictable macro research steps into typed code and keep open-ended planning inside literature retrieval and sandboxed coding.</li>
-      <li><strong>Downstream independent re-search as an error buffer</strong> (<a href="#sec-rag-en">Section 1</a>): Pairing wide background search with independent per-candidate primary-source re-verification resets final reference hallucination to 0%.</li>
-      <li><strong>Zero-training pairwise rubric distillation + sparse BTL</strong> (<a href="#sec-rank-en">Section 2</a>): Distill an auditable static rubric from a small batch of expert pairwise choices instead of RLHF (and add random A/B swapping when reusing).</li>
-      <li><strong>Vision-in-the-loop coding + 8-trajectory consensus</strong> (<a href="#sec-finch-en">Section 3</a>): Feed rendered PNG scatter plots back to a VLM for gating refinement, then merge 8 independent trajectories via a 9th consensus agent.</li>
-    </ul>
-  </div>
+  <p>
+    First, the exact scope. Robin does not design molecules de novo; it targets <strong>early-stage preclinical drug repurposing</strong>—closing the loop from literature-backed assay selection and commercially available single-agent screening to autonomous in vitro data analysis and next-round hypothesis revision. Demonstrated on <strong>dry age-related macular degeneration (dAMD)</strong>, two dry–wet cycles validated the approved glaucoma drug <strong>ripasudil</strong> and <strong>KL001</strong> in primary human cells, with a follow-up Bulk RNA-seq experiment showing 3-fold upregulation of the lipid efflux pump <code>ABCA1</code>. Validation ends at <strong>in vitro primary cells and mechanism exploration</strong>, before animal efficacy, formulation, or clinical translation.
+  </p>
 
-  <!-- ==================== 0. Scope & Architecture ==================== -->
-  <section id="sec-scope-en">
-    <h2>0. Problem Scope &amp; Three-Layer Architecture</h2>
-
-    <div class="callout callout-note">
-      <div class="callout-kicker">One-Sentence Positioning</div>
-      <p>
-        <strong>Robin</strong> targets <strong>early-stage preclinical drug repurposing</strong>—closing the dry–wet loop from literature-backed assay selection and commercially available single-agent screening to autonomous in vitro data analysis and next-round hypothesis revision. Demonstrated on <strong>dry age-related macular degeneration (dAMD)</strong>, two iterations validated the approved glaucoma drug <strong>ripasudil</strong> and <strong>KL001</strong> in primary human cells, plus a follow-up Bulk RNA-seq discovery of 3-fold <code>ABCA1</code> upregulation. Validation ends at <strong>in vitro primary-cell assays and mechanism exploration</strong>, before animal efficacy, formulation, or clinical trials.
-      </p>
-    </div>
+  <!-- ==================== 1. No Free Planner at the Top ==================== -->
+  <section id="sec-arch-en">
+    <h2>1. System Hierarchy: No Free Planner at the Top</h2>
 
     <p>
-      To avoid conflating the system with its specialized sub-agents, it helps to separate Robin into three explicit layers:
+      Reading the paper quickly, it is easy to conflate the system with its internal agents. In code, the hierarchy is straightforward. At the top sits <strong>Robin</strong> itself, a fixed four-step loop (select an in vitro assay → propose drug candidates → analyze raw experimental data → fold insights into the next round). Within this outer loop, <code>o4-mini</code> handles query decomposition, proposal drafting, and insight summarization, while <code>Claude 3.7 Sonnet</code> adjudicates pairwise comparisons using a rubric distilled offline by <code>Gemini 2.5 Pro</code>.
     </p>
-    <ul>
-      <li><strong>Top-level orchestrator &amp; judge (Robin)</strong>: Runs a deterministic four-step pipeline (assay selection → candidate proposal → data analysis → next-round update). <code>o4-mini</code> handles query decomposition, proposal drafting, and insight extraction, while <code>Claude 3.7 Sonnet</code> adjudicates pairwise comparisons using a rubric distilled offline by <code>Gemini 2.5 Pro</code>.</li>
-      <li><strong>Specialized execution sub-agents</strong>:
-        <ul>
-          <li><strong>Literature agents Crow &amp; Falcon</strong>: Cloud-hosted PaperQA2 wrappers—<strong>Crow</strong> performs fast wide scoping and assay briefings; <strong>Falcon</strong> compiles deep per-drug dossiers with clinical history and toxicity risks.</li>
-          <li><strong>Data-analysis agent Finch</strong>: Runs <code>Claude 3.7 Sonnet</code> inside a prebuilt bioinformatics Docker container (<code>BixBench-env:v1.0</code>) to write and iterate on R/Python scripts over raw flow cytometry and RNA-seq files.</li>
-        </ul>
-      </li>
-      <li><strong>Human &amp; wet-lab steps</strong>: Robin is deliberately semi-autonomous. Offline, domain experts provide pairwise preference labels. Online, wet-lab scientists set throughput cutoffs for which top-ranked drugs to purchase, write actionable SOPs and working concentrations, run cell assays, and perform raw RNA-seq alignment (HISAT2) and read counting (<code>featureCounts</code>).</li>
-    </ul>
 
-    <figure class="fig-card">
-      <img id="fig-arch-en" src="./figs/fig_arch_en.svg" alt="Robin Three-Layer Architecture and Fixed 4-Step Loop" onclick="openLightbox(this.src, this.alt)" title="Click to zoom SVG" />
-      <figcaption>
-        <span><strong>Figure 1 (Code-level architecture breakdown)</strong>: Robin's hybrid three-layer design. The top loop is locked into a deterministic four-step script, local autonomy lives only inside search and sandboxed code agents, and dashed gray blocks mark real offline and wet-lab human steps. <mark class="hl">Amber frames</mark> denote patterns with highest reuse value.</span>
-        <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-arch-en').src, 'Robin Architecture (EN)')">Zoom</button>
-          <a class="btn" href="./figs/fig_arch_en.svg" target="_blank" rel="noopener">SVG</a>
-        </span>
-      </figcaption>
-    </figure>
+    <p>
+      Open-ended autonomy lives only in two specialized sub-agent tiers underneath: cloud-hosted PaperQA2 literature agents <strong>Crow</strong> (fast wide scoping) and <strong>Falcon</strong> (deep per-drug audits), plus the Jupyter-native bioinformatics agent <strong>Finch</strong> running <code>Claude 3.7 Sonnet</code> inside a prebuilt Docker image (<code>BixBench-env:v1.0</code>). Beneath the agents sit explicit human steps: offline pairwise preference labeling by domain experts, and online throughput cutoffs, wet-lab SOP writing, cell culture and flow cytometry, and raw RNA-seq alignment (HISAT2) and read counting (<code>featureCounts</code>).
+    </p>
 
     <figure class="fig-card fig-medium">
-      <img id="fig-nature1-en" src="./figs/nature_fig1.png" loading="lazy" alt="Nature 2026 Figure 1: Robin multi-agent overview" onclick="openLightbox(this.src, this.alt)" title="Click to view full-resolution Nature figure" />
+      <img id="fig-n1-en" src="./figs/nature_fig1.png" alt="Nature 2026 Figure 1: Robin multi-agent overview" onclick="openLightbox(this.src, this.alt)" title="Click to zoom" />
       <figcaption>
-        <span><strong>Figure 2 (Original figure from Ghareeb et al., <em>Nature</em> 2026, Fig. 1, CC BY-NC-ND 4.0)</strong>: High-level overview of Robin's lab-in-the-loop architecture (a), two-stage hypothesis generation coupled to experimental analysis (b), and the functional roles of Crow, Falcon, and Finch (c).</span>
+        <span><strong>Figure 1 (Ghareeb et al., <em>Nature</em> 2026, Fig. 1, CC BY-NC-ND 4.0)</strong>: High-level closed-loop architecture (a), two-stage hypothesis generation coupled to experimental analysis (b), and the respective roles of Crow, Falcon, and Finch (c).</span>
         <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-nature1-en').src, 'Nature 2026 Fig. 1')">Zoom</button>
+          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-n1-en').src, 'Nature 2026 Fig. 1')">Zoom</button>
         </span>
       </figcaption>
     </figure>
 
-    <div class="callout callout-takeaway">
-      <div class="callout-kicker">Takeaway for AI4Bio &amp; Cell-Therapy Agents · 01 · De-Agentify the Top-Level Planner</div>
-      <p>
-        In the Methods section, the authors note candidly that an earlier fully agentic version of Robin almost always invoked tools in the exact same order, so they replaced the open planner with a deterministic four-step Python / Jupyter script validated by Pydantic schemas.
-      </p>
-      <p>
-        <strong>Practical lesson</strong>: When macro research stages are already well structured—such as literature synthesis, target triaging, and assay analysis—free-form multi-agent routing adds failure modes without scientific upside. Keep the outer workflow deterministic and concentrate agentic freedom inside retrieval and code execution.
-      </p>
-    </div>
+    <blockquote class="note-box">
+      <p><strong>A pragmatic design choice worth copying</strong>: In Methods, the authors note candidly that their earlier fully agentic prototype almost always invoked tools in the exact same order, so they dropped the top-level planner and translated Robin into a deterministic four-step Python / Jupyter script (<code>robin_full.ipynb</code>) guarded by Pydantic validators. <span class="hl">Locking predictable macro research stages into deterministic code while concentrating autonomy inside retrieval and sandboxed coding</span> cuts both failure modes and cost—a principle that transfers directly to cell-therapy workflows whose macro stages are already well defined.</p>
+    </blockquote>
   </section>
 
-  <!-- ==================== 1. Evidence & Two-Speed RAG ==================== -->
+  <!-- ==================== 2. Literature Grounding & Two-Speed RAG ==================== -->
   <section id="sec-rag-en">
-    <h2>1. Evidence Infrastructure &amp; Two-Speed RAG</h2>
+    <h2>2. Literature Grounding &amp; Two-Speed RAG: Pushing Hallucination to 0%</h2>
 
-    <h3>1.1 Provenance-Preserving, Quality-Aware Evidence Stack</h3>
     <p>
-      Rather than maintaining a local vector database, Robin queries a hosted <strong>PaperQA2</strong> backend that combines four concrete grounding mechanisms:
+      Robin maintains no local vector store; it calls a hosted <strong>PaperQA2</strong> backend built around four concrete grounding mechanics. First, full-text PDFs are indexed at <strong>page granularity</strong> rather than relying on PubMed abstracts, preserving exact anchors such as <code>bharti2022cellculturemodels pages 11-12</code>. Second, retrieved chunks pass through <strong>Reranking and Contextual Summarization (RCS)</strong> and citation-graph traversal to surface foundational or contradictory papers missed by keyword queries. Third, bibliographic quality metadata—citation counts, peer-review tier, and predatory-journal flags—is attached directly to evidence snippets so downstream synthesis weighs source credibility. Fourth, <strong>ClinicalTrials.gov</strong> and <strong>Open Targets</strong> sit alongside paper search as peer tools, while every intermediate review, candidate dossier, and judgment log is written transparently to local text and CSV files.
     </p>
-    <ol>
-      <li><strong>Page-indexed full-text PDFs</strong>: Full papers are chunked with explicit page anchors (e.g., <code>bharti2022cellculturemodels pages 11-12</code>) instead of relying on PubMed abstracts alone.</li>
-      <li><strong>Reranking and Contextual Summarization (RCS) + Citation Traversal</strong>: Retrieved chunks are scored and distilled into focused evidence snippets rather than dumped raw into the final context, while citation-graph traversal pulls foundational and counter-evidence papers that keyword search misses.</li>
-      <li><strong>Explicit bibliographic quality metadata</strong>: Citation counts, peer-review tier, and predatory-journal warnings are attached directly to retrieved sources so downstream synthesis weighs source credibility.</li>
-      <li><strong>Peer-level structured biomedical tools &amp; local audit logs</strong>: <strong>ClinicalTrials.gov</strong> (NCT trial phases and failures) and <strong>Open Targets</strong> (target–disease genetics) sit alongside paper search as first-class tools, and every review, dossier, pairwise judgment, and CSV is written transparently to local folders.</li>
-    </ol>
 
-    <h3>1.2 Long Research Sub-Queries, Two-Speed Search &amp; Downstream Error Buffering</h3>
     <p>
-      Before hitting search, <code>o4-mini</code> expands the disease string into non-overlapping, 30+ word research briefs spanning distinct angles (pathology, cell models, biomarkers, omics, and screening platforms). During drug discovery, Robin enforces a <mark class="hl">hard 50/50 query quota</mark>—half targeting the therapeutic landscape and half targeting underlying disease mechanisms—preventing candidate generation from collapsing onto well-known drugs.
+      Before calling search, <code>o4-mini</code> expands the disease string into orthogonal 30+ word research sub-questions spanning pathology, models, biomarkers, omics, and assay platforms. During drug discovery, Robin enforces a <span class="hl">hard 50/50 query split</span>—half covering the therapeutic landscape and half covering underlying disease mechanisms—to keep retrieval from collapsing onto familiar compounds. Execution is cost-tiered: <strong>Crow</strong> ($0.096/call) handles broad background reviews and assay briefs, while <strong>Falcon</strong> ($0.214/call) audits all 30 candidates individually for clinical history, molecular mechanism, target expression in the assayed cell type, and toxicity risks (~551 papers in 30 minutes, ~$10.76 core search bill).
     </p>
+
     <p>
-      Retrieval is cost-tiered: lightweight <strong>Crow</strong> ($0.096/call) handles broad background reviews and assay briefs, whereas deep <strong>Falcon</strong> ($0.214/call) audits all 30 candidates individually for clinical history, molecular mechanism, target expression in the assayed cell type, and toxicity risks. A typical cycle synthesizes roughly <strong>551 papers in 30 minutes</strong> (~<strong>$10.76</strong> core search cost).
-    </p>
-    <p>
-      Manual reference auditing shows that Crow drops assay proposal hallucination from <strong>44.5% ± 6.37%</strong> (bare <code>o4-mini</code>) to <strong>0%</strong>. Equally important, ablation reveals a <strong>downstream verification buffer</strong>: even when upstream Crow is replaced by hallucination-prone <code>o4-mini</code>, independent primary-source re-search by Falcon resets final drug-dossier hallucination back to <strong>0%</strong>.
+      Manual reference auditing demonstrates why this two-tier layout matters. Bare <code>o4-mini</code> hallucinates <strong>44.5% ± 6.37%</strong> of references on assay proposals, whereas Crow drops that rate to <strong>0%</strong>. More subtly, ablation shows that <span class="hl">even when upstream Crow is replaced by hallucination-prone <code>o4-mini</code>, independent primary-source re-search by Falcon resets final drug-dossier hallucination back to 0%.</span>
     </p>
 
     <details class="code-drawer">
-      <summary>Inspect verbatim prompt ("20-person scientific team") and 5 real 30+ word queries from Future-House/robin</summary>
+      <summary>Verbatim query prompt ("20-person scientific team") and 5 actual queries from Future-House/robin</summary>
       <div class="drawer-body">
-        <p><strong>1. Verbatim framing in <code>prompts.py</code></strong>—nudges <code>o4-mini</code> away from terse PubMed keywords toward full research briefs tailored for PaperQA2:</p>
+        <p>In <code>prompts.py</code>, <code>ASSAY_LITERATURE_USER_MESSAGE</code> uses a "20-person scientific team" framing to push <code>o4-mini</code> toward full research briefs suitable for PaperQA2:</p>
         <pre>These queries will be given to a 20-person scientific team to research in depth,
 so they should be able to capture broadly relevant information (30+ words) and
 search relevant literature across biomedical, clinical, and biochemical literature
 about the disease or therapeutic landscape. Don't look up specific drugs, but any
 relevant scientific information that may help with assay development.</pre>
-        <p><strong>2. Five actual queries produced in the official repository example (Age-Related Hearing Loss)</strong>:</p>
+        <p>Five actual queries generated in the official repository example (Age-Related Hearing Loss):</p>
         <ol>
           <li><em>Pathology (34 words)</em>: Identify and characterize the primary cellular and molecular mechanisms contributing to cochlear hair cell senescence and apoptosis in age-related hearing loss, including oxidative stress pathways, mitochondrial dysfunction, pro-inflammatory signaling, and DNA damage responses.</li>
           <li><em>In vitro models (36 words)</em>: Survey available in vitro cochlear cell culture models, including immortalized hair cell lines, primary organ of Corti explants, stem-cell-derived inner ear organoids, and co-culture systems, detailing their advantages, limitations, and suitability for mechanistic drug screening assays.</li>
           <li><em>Biomarkers (36 words)</em>: Compile potential phenotypic and molecular biomarkers of early-stage age-related hair cell degeneration measurable in cell culture assays, such as reactive oxygen species levels, mitochondrial membrane potential, synaptic ribbon integrity, apoptotic markers, and key transcription factor expression.</li>
           <li><em>Multi-omics targets (36 words)</em>: Review bulk and single-cell transcriptomic, proteomic, and metabolomic profiling studies of aged versus young cochlear tissues to identify conserved targets and signaling networks that can serve as readouts in mechanistic high-content cell-based assays.</li>
-          <li><em>Screening platforms (38 words)</em>: Investigate assay technologies and high-throughput screening platforms suitable for evaluating drug-induced modulation of cochlear hair cell viability and function, including live-cell imaging, electrophysiological assays, high-content imaging, luminescent and fluorescent reporters, and microfluidic culture systems.</li>
+          <li><em>Assay platforms (38 words)</em>: Investigate assay technologies and high-throughput screening platforms suitable for evaluating drug-induced modulation of cochlear hair cell viability and function, including live-cell imaging, electrophysiological assays, high-content imaging, luminescent and fluorescent reporters, and microfluidic culture systems.</li>
         </ol>
       </div>
     </details>
 
-    <div class="callout callout-takeaway">
-      <div class="callout-kicker">Takeaway for AI4Bio &amp; Cell-Therapy Agents · 02 · Reuse Two-Stage Verification, Upgrade Evidence Granularity</div>
-      <p>
-        <strong>Adopt directly</strong>: <mark class="hl">Cheap broad recall followed by independent per-candidate primary-source re-verification</mark> is an effective hallucination firewall. For open self-hosted deployments, Europe PMC full text, Semantic Scholar API, ClinicalTrials.gov v2 REST, and Open Targets GraphQL replicate the same core stack.
-      </p>
-      <p>
-        <strong>Upgrade needed for cell therapy</strong>: PaperQA2 still passes prose summaries between stages. In NK / CAR-NK / T-cell research, prose summaries frequently blur four failure modes: conflating <strong>surrogate readouts (e.g., CD107a degranulation) with direct tumor killing</strong>, dropping <strong>contradictory results across disease contexts</strong>, extrapolating <strong>murine endogenous receptors directly to human engineered cells</strong>, and double-counting papers that share the same <strong>NCT trial or GSE dataset</strong>. Cell-therapy literature memory needs per-readout structured records on top of page-level provenance.
-      </p>
-    </div>
+    <blockquote class="note-box">
+      <p><strong>What still needs upgrading for cell-therapy literature memory</strong>: Although FutureHouse's hosted full-text index is closed (and rate-limited during peer review), the same architecture can be rebuilt on open APIs (Europe PMC + Semantic Scholar + ClinicalTrials.gov v2 + Open Targets). The real ceiling is that <strong>PaperQA2 still passes unstructured prose summaries downstream</strong>. In NK / CAR-NK / T-cell research, prose summaries readily blur four critical distinctions: surrogate markers (such as CD107a degranulation) versus direct tumor killing, opposite findings for the same gene across disease contexts, murine endogenous receptors versus human engineered cells, and multiple papers sharing the same NCT trial or GSE dataset. Cell-therapy memory systems still require structured per-readout records above page provenance.</p>
+    </blockquote>
   </section>
 
-  <!-- ==================== 2. Assay-First & BTL Judge ==================== -->
+  <!-- ==================== 3. Assay-First & Zero-Training BTL ==================== -->
   <section id="sec-rank-en">
-    <h2>2. Assay-First Decoupling &amp; Zero-Training BTL Ranking</h2>
+    <h2>3. Assay-First Decoupling &amp; Zero-Training BTL Ranking</h2>
 
-    <h3>2.1 Assay-First Problem Formulation &amp; Wet-Lab Guardrails</h3>
     <p>
-      Standard repurposing pipelines map disease names directly to candidate drugs, often surfacing targets that require slow animal studies. Robin inserts a drug-blind assay-selection stage first (<code>assays.py</code>), ranking 10 candidate mechanisms by simplicity, readout speed, functional directness, and biological relevance—locking in <strong>RPE phagocytosis measured by flow cytometry</strong> before any compound is proposed.
-    </p>
-    <p>
-      Candidate generation (<code>candidates.py</code>) then enforces three translational constraints: <strong>single agent only</strong>, <strong>commercially available stock</strong>, and <strong>literature verification that the target gene is expressed in the assayed cell type</strong>. In a head-to-head wet-lab control, OpenAI Deep Research given the same candidate prompt produced 17 unique molecules that achieved <strong>0/17 hits</strong> in primary RPE-SCs and missed the ROCK-inhibition pathway entirely.
+      Instead of mapping a disease directly to a drug list—and ending up with targets that require slow animal studies—Robin forces a drug-blind assay-selection step first (<code>assays.py</code>). It evaluates 10 candidate cellular mechanisms by simplicity, readout speed, functional directness, and biological relevance, locking in <strong>flow-cytometric RPE phagocytosis</strong> as the screening target before proposing any compound (Figure 2a–b). Candidate generation (<code>candidates.py</code>) then enforces three wet-lab guardrails: single agents only, commercially available stock, and literature verification that the target gene is expressed in the assayed cell type. In a wet-lab control given the same drug-generation prompt, OpenAI Deep Research proposed 17 unique molecules that scored <strong>0/17 hits</strong> in primary RPE-SCs and missed the ROCK pathway altogether.
     </p>
 
-    <h3>2.2 Zero-Training Preference Distillation &amp; Sparse BTL Ranking</h3>
+    <figure class="fig-card">
+      <img id="fig-n2-en" src="./figs/nature_fig2.png" loading="lazy" alt="Nature 2026 Figure 2: Assay selection, Finch flow gating, and Round-1 hit Y-27632" onclick="openLightbox(this.src, this.alt)" title="Click to zoom" />
+      <figcaption>
+        <span><strong>Figure 2 (Ghareeb et al., <em>Nature</em> 2026, Fig. 2, CC BY-NC-ND 4.0)</strong>: Assay-first progression from dAMD to ranked candidates (a), flow-cytometry assay setup (b), actual Finch gating plots across FSC/SSC, singlets, and DAPI live cells (c–e), and the Round-1 hit Y-27632 (f).</span>
+        <span class="fig-actions">
+          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-n2-en').src, 'Nature 2026 Fig. 2')">Zoom</button>
+        </span>
+      </figcaption>
+    </figure>
+
     <p>
-      Because pointwise LLM scoring drifts across long scientific dossiers, Robin pairs offline rubric distillation with sparse pairwise tournaments:
+      To rank 30 long candidate dossiers without pointwise score drift or RLHF training, Robin collects pairwise preferences from domain experts offline and asks <code>Gemini 2.5 Pro Preview</code> to <span class="hl">distill a 5,140-character static rubric</span>—ranking clinical/in vivo evidence highest, heavily penalizing negative or failed studies, prioritizing direct mechanism and safety, and explicitly forbidding novelty at the expense of evidence. All Falcon dossiers are normalized to APA 7th citations before judging. <code>Claude 3.7 Sonnet</code> then adjudicates 45 full pairs for assays (\(N=10\)) and 300 sampled pairs for 30 drugs, aggregated via regularized Bradley-Terry-Luce spectral ranking (<code>choix.ilsr_pairwise(..., alpha=0.1)</code>):
     </p>
-    <ul>
-      <li><strong>Rubric distillation without fine-tuning</strong>: Human drug-discovery experts perform pairwise choices on real candidate dossiers; <code>Gemini 2.5 Pro Preview</code> inductively extracts a 5,140-character static rubric prioritizing clinical/in vivo evidence, strongly penalizing negative or failed studies, favoring direct MoA and safety, and explicitly forbidding novelty at the expense of evidence.</li>
-      <li><strong>APA 7th formatting normalization</strong>: Before judging, all Falcon reports are reformatted to uniform APA 7th citations to curb stylistic bias.</li>
-      <li><strong>Sparse matches + regularized ILSR</strong>: <code>Claude 3.7 Sonnet</code> adjudicates all 45 pairs for assays (\(N=10\)) and 300 randomly sampled pairs for 30 drugs, fitted via <code>choix.ilsr_pairwise(..., alpha=0.1)</code>:</li>
-    </ul>
 
     <div class="eq-wrap">
       $$\hat{\boldsymbol{\theta}} = \arg\max_{\boldsymbol{\theta} \in \mathbb{R}^N:\ \sum_{i=1}^N \theta_i = 0} \left[ \sum_{(w, l) \in \mathcal{D}} \log \sigma(\theta_w - \theta_l) + \alpha \sum_{i=1}^{N} \sum_{j \neq i} \log \sigma(\theta_i - \theta_j) \right]$$
     </div>
 
     <p>
-      Here \(\boldsymbol{\theta} \in \mathbb{R}^N\) is the latent strength vector, \(\mathcal{D}\) is the set of ordered win–loss outcomes $(w, l)$, \(\sigma\) is the logistic link, and \(\alpha = 0.1\) adds symmetric pseudo-comparisons to ensure strong graph connectivity and prevent infinite scores for undefeated or winless items. With zero weight updates, the judge matches <strong>7.25/10</strong> of human experts' top-10 candidates (&gt;2× random) and achieves <strong>88%</strong> intra-rater self-consistency versus <strong>61%</strong> for human experts.
+      Here \(\boldsymbol{\theta} \in \mathbb{R}^N\) is the latent strength vector, \(\mathcal{D}\) is the set of judged win–loss pairs, and \(\alpha = 0.1\) injects symmetric pseudo-comparisons so undefeated or winless items do not diverge to \(\pm\infty\). Without fine-tuning a single weight, the judge matches <strong>7.25/10</strong> of experts' top-10 candidates (&gt;2× random) and attains <strong>88%</strong> self-consistency versus <strong>61%</strong> for human experts.
     </p>
 
-    <figure class="fig-card">
-      <img id="fig-rag-btl-en" src="./figs/fig_rag_btl_en.svg" alt="Two-Speed RAG Buffering and Zero-Training BTL Ranking" onclick="openLightbox(this.src, this.alt)" title="Click to zoom SVG" />
-      <figcaption>
-        <span><strong>Figure 3 (Mechanism breakdown)</strong>: Left: 50/50 long-query split, two-speed Crow/Falcon RAG, and Falcon's independent re-search resetting hallucination to 0%. Right: zero-training rubric distillation from expert pairwise labels into sparse pairwise BTL ranking, noting the missing A/B swap in the public codebase.</span>
-        <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-rag-btl-en').src, 'Two-Speed RAG & BTL (EN)')">Zoom</button>
-          <a class="btn" href="./figs/fig_rag_btl_en.svg" target="_blank" rel="noopener">SVG</a>
-        </span>
-      </figcaption>
-    </figure>
-
-    <div class="callout callout-takeaway">
-      <div class="callout-kicker">Takeaway for AI4Bio &amp; Cell-Therapy Agents · 03 · Borrow BTL Distillation, Upgrade Assay-First into a Tiered Ladder</div>
-      <p>
-        <strong>Borrow directly</strong>: <mark class="hl">Offline pairwise expert labeling → LLM rubric distillation → sparse BTL ranking</mark> is an immediately reusable, transparent prioritization engine for target selection or perturbation ranking.
-      </p>
-      <p>
-        <strong>Adapt for cell therapy</strong>: Because in vivo persistence, trafficking, and toxicity cannot be captured by a single fast in vitro assay, replace single-assay lock-in with a <strong>tiered validation ladder</strong> (fast in vitro readout → serial-stress co-culture → organoid/in vivo gate).
-      </p>
-    </div>
-
-    <div class="callout callout-pitfall">
-      <div class="callout-kicker">Source-Code Pitfall · Missing Pairwise Order Randomization</div>
-      <p>
-        Inspecting <code>robin/utils.py</code> reveals that <code>itertools.combinations(range(n), 2)</code> always places the lower index in Candidate 1 without swapping order. When reusing this tournament code, add a 50% random A/B slot flip—or run bidirectional matches for top contenders—to eliminate position bias.
-      </p>
-    </div>
+    <blockquote class="note-box">
+      <p><strong>Code-level caveat when reusing the tournament</strong>: In <code>robin/utils.py</code>, <code>itertools.combinations(range(n), 2)</code> always places the smaller index in Candidate 1 and the larger in Candidate 2 without swapping order. When adopting this ranking module, add a 50% random A/B slot flip—or run bidirectional matches for top contenders—to remove position bias.</p>
+    </blockquote>
   </section>
 
-  <!-- ==================== 3. Finch Vision Loop & dAMD ==================== -->
+  <!-- ==================== 4. Visual Gating, Consensus & Primary Cells ==================== -->
   <section id="sec-finch-en">
-    <h2>3. Finch Vision-Closed-Loop Analysis &amp; dAMD Walkthrough</h2>
+    <h2>4. Visual Gating, Multi-Trajectory Consensus, and the Primary-Cell Reality Check</h2>
 
-    <h3>3.1 Code-Vision Gating Loop &amp; 8-Trajectory Consensus</h3>
     <p>
-      Biological data analysis rarely has a single canonical script—flow-cytometry gating boundaries and differential expression thresholds vary across analysts. <strong>Finch</strong> stabilizes autonomous bioinformatics through four engineering choices:
+      What turns Robin from a literature wrapper into a closed loop is <strong>Finch</strong>. Because biological data analysis has no single canonical script, Finch constrains its container (<code>BixBench-env:v1.0</code>) to three minimal tools—<code>edit_cell</code> (patching errors in place rather than appending clutter), <code>list_workdir</code>, and <code>submit_answer</code>. Buried in <code>notebook_env.py</code> is a quiet but decisive detail: <span class="hl">every rendered PNG scatter plot or histogram is passed directly back to <code>Claude 3.7 Sonnet</code> as a multimodal image input</span>, letting the model visually inspect its FSC/SSC, singlet, and DAPI gates (Figure 2c–e) and verify consistency across all three DMSO control wells before finalizing.
     </p>
-    <ul>
-      <li><strong>Minimal tools &amp; in-place cell patching</strong>: Inside Docker image <code>BixBench-env:v1.0</code>, Finch exposes only <code>edit_cell</code>, <code>list_workdir</code>, and <code>submit_answer</code>, editing failing notebook cells in place rather than bloating context with retries.</li>
-      <li><strong>Multimodal visual feedback (<code>notebook_env.py</code>)</strong>: <mark class="hl">After each executed cell, generated PNG plots (e.g., FSC/SSC and DAPI scatter plots) are passed directly back to <code>Claude 3.7 Sonnet</code> as vision inputs</mark>, enabling the agent to inspect clusters, refine gates, and verify consistency across all three DMSO control wells before finalizing.</li>
-      <li><strong>8 parallel trajectories + 9th consensus agent</strong>: Rather than fighting LLM stochasticity, Robin launches <strong>8 independent Finch runs</strong> on the same raw dataset and hands all 8 CSV outputs to a 9th meta-analysis agent to synthesize consensus significance and &gt;50%-concordant differentially expressed genes.</li>
-      <li><strong>Lightweight HTML 4-part state handoff</strong>: <code>consensus_results.csv</code> is rendered into an HTML table for <code>o4-mini</code> to extract tested drugs, quantitative trends, mechanistic hypotheses, and open questions—spawning both follow-up assay proposals and round-2 prompts appended with <code>DO NOT SUGGEST THESE DRUGS AGAIN</code>.</li>
-    </ul>
+
+    <p>
+      Rather than relying on a single run, Robin launches <strong>8 independent Finch trajectories</strong> on the same raw dataset and merges their CSV outputs with a 9th consensus agent. Figure 3c shows that trajectory agreement directly on follow-up Bulk RNA-seq of Y-27632-treated RPE cells, surfacing <strong>3-fold upregulation of <code>ABCA1</code></strong> (adjusted \(P = 2.13 \times 10^{-83}\), Figure 3b). Cross-round handoff stays just as minimal: <code>consensus_results.csv</code> is rendered into a light HTML table for <code>o4-mini</code> to distill tested compounds, quantitative trends, mechanistic insights, and open questions, appended with a hardcoded <code>DO NOT SUGGEST THESE DRUGS AGAIN</code> instruction for Round 2.
+    </p>
 
     <figure class="fig-card">
-      <img id="fig-finch-en" src="./figs/fig_finch_en.svg" alt="Finch Code-Vision Loop and 8-Trajectory Consensus Dataflow" onclick="openLightbox(this.src, this.alt)" title="Click to zoom SVG" />
+      <img id="fig-n3-en" src="./figs/nature_fig3.png" loading="lazy" alt="Nature 2026 Figure 3: Follow-up Bulk RNA-seq analysis, ABCA1 discovery, and multi-trajectory concordance" onclick="openLightbox(this.src, this.alt)" title="Click to zoom" />
       <figcaption>
-        <span><strong>Figure 4 (Finch closed-loop pipeline)</strong>: Raw experimental files fan out across 8 isolated Jupyter sandboxes with PNG visual inspection, converge in a 9th meta-consensus agent, and feed a 4-part HTML brief that drives both Bulk RNA-seq follow-up and Round-2 candidate selection.</span>
+        <span><strong>Figure 3 (Ghareeb et al., <em>Nature</em> 2026, Fig. 3, CC BY-NC-ND 4.0)</strong>: Autonomous RNA-seq proposal excerpt (a), Finch-generated volcano plot highlighting <code>ABCA1</code> (b), gene-regulation concordance across independent Finch trajectories (c), and GO enrichment (d).</span>
         <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-finch-en').src, 'Finch Consensus Loop (EN)')">Zoom</button>
-          <a class="btn" href="./figs/fig_finch_en.svg" target="_blank" rel="noopener">SVG</a>
+          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-n3-en').src, 'Nature 2026 Fig. 3')">Zoom</button>
         </span>
       </figcaption>
     </figure>
 
-    <h3>3.2 Interactive dAMD Two-Round Walkthrough</h3>
-    <div class="round-tabs" data-tabgroup="damd-en">
-      <div class="round-tab-bar">
-        <button type="button" class="round-tab-btn active" onclick="switchTab('damd-en', 0, this)">Stage 0 · Assay Lock-In</button>
-        <button type="button" class="round-tab-btn" onclick="switchTab('damd-en', 1, this)">Round 1 · Y-27632 &amp; RNA-seq</button>
-        <button type="button" class="round-tab-btn" onclick="switchTab('damd-en', 2, this)">Round 2 · Ripasudil &amp; KL001</button>
-      </div>
-      <div class="round-panel active">
-        <div class="round-grid">
-          <div class="round-cell">
-            <div class="round-cell-title">Input &amp; Autonomous Steps</div>
-            <p>Input: <code>dry age-related macular degeneration</code>. Crow runs 5 pathology queries (~151 papers) → <code>o4-mini</code> proposes 10 drug-blind assays → Crow writes 10 feasibility reports → 45-match BTL tournament.</p>
-          </div>
-          <div class="round-cell result-cell">
-            <div class="round-cell-title">Locked Experimental Target</div>
-            <p>Rank-1 strategy: <strong>enhancing RPE cell phagocytosis via flow cytometry</strong>, distilled into a single fixed goal governing all downstream candidate search.</p>
-          </div>
-        </div>
-      </div>
-      <div class="round-panel">
-        <div class="round-grid">
-          <div class="round-cell">
-            <div class="round-cell-title">Screening &amp; Finch Analysis</div>
-            <p>Crow runs 10 50/50 background queries (~400 papers) → Falcon audits 30 candidates → 300-match BTL ranking. <strong>Humans select top drugs, run ARPE-19 flow assays</strong>, and hand raw <code>.FCS</code> files to Finch (8+1 trajectories).</p>
-          </div>
-          <div class="round-cell result-cell">
-            <div class="round-cell-title">Hit &amp; Mechanistic Branch</div>
-            <p>Tool ROCK inhibitor <strong>Y-27632</strong> increases phagocytosis <strong>1.61×</strong>. Robin proposes follow-up Bulk RNA-seq; after human sequencing and HISAT2/<code>featureCounts</code> alignment, Finch identifies <strong>3-fold <code>ABCA1</code> upregulation</strong> (adjusted \(P = 2.13 \times 10^{-83}\)).</p>
-          </div>
-        </div>
-      </div>
-      <div class="round-panel">
-        <div class="round-grid">
-          <div class="round-cell">
-            <div class="round-cell-title">Feedback Injection &amp; Primary Cells</div>
-            <p>The 4-part HTML summary plus hard tested-drug exclusion drives Round 2. <strong>Humans screen 10 new drugs in ARPE-19, then re-screen 19 Robin candidates in geriatric primary human RPE-SCs + bovine rod outer segments (ROS)</strong>.</p>
-          </div>
-          <div class="round-cell result-cell">
-            <div class="round-cell-title">Translational Hits &amp; Model Shift</div>
-            <p>Clinically approved glaucoma drug <strong>ripasudil</strong> reaches <strong>1.89×</strong> in ARPE-19 (human check: 1.75×) and \(\mathrm{EC}_{50} = 0.106\ \mu\mathrm{M}\) in primary RPE-SCs—<strong>713× more potent</strong> than Y-27632 (\(75.70\ \mu\mathrm{M}\)). Meanwhile <strong>KL001</strong>, flat in ARPE-19 (1.01×), emerges as a significant hit in primary cells (<strong>1.43×</strong>).</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <p>
+      The wet-lab comparison in Figure 4 carries a quiet biological lesson. In immortalized ARPE-19 cells, Round-2 hit <strong>ripasudil</strong> boosts phagocytosis 1.89-fold (human re-analysis: 1.75-fold) with 2.5× higher potency than Y-27632, while circadian modulator <strong>KL001</strong> looks completely flat (1.01-fold, Figure 4b–c). Once the 19 pooled Robin candidates are re-screened in <strong>primary geriatric human RPE-SCs with bovine rod outer segments</strong>, ripasudil's potency advantage jumps to <strong>713-fold</strong> (\(\mathrm{EC}_{50} = 0.106\ \mu\mathrm{M}\) vs. \(75.70\ \mu\mathrm{M}\)) and KL001 flips from negative to a significant hit (1.43-fold, Figure 4d–e). Fast cell-line assays are great for bootstrapping the loop, but primary physiological models can invert hit rankings.
+    </p>
 
     <figure class="fig-card fig-medium">
-      <img id="fig-nature4-en" src="./figs/nature_fig4.png" loading="lazy" alt="Nature 2026 Figure 4: Ripasudil and KL001 validation" onclick="openLightbox(this.src, this.alt)" title="Click to view full-resolution Nature figure" />
+      <img id="fig-n4-en" src="./figs/nature_fig4.png" loading="lazy" alt="Nature 2026 Figure 4: Ripasudil and KL001 validation in ARPE-19 and primary human RPE-SCs" onclick="openLightbox(this.src, this.alt)" title="Click to zoom" />
       <figcaption>
-        <span><strong>Figure 5 (Original figure from Ghareeb et al., <em>Nature</em> 2026, Fig. 4, CC BY-NC-ND 4.0)</strong>: Round-2 handoff excerpt (a), ARPE-19 screening and dose–response (b–c, 2.5× potency), and primary geriatric human RPE-SCs validation (d–e, <strong>713×</strong> potency for ripasudil and emergence of KL001)—illustrating why cell-line screening must be verified in physiologically relevant primary cells.</span>
+        <span><strong>Figure 4 (Ghareeb et al., <em>Nature</em> 2026, Fig. 4, CC BY-NC-ND 4.0)</strong>: Round-2 handoff excerpt (a), ARPE-19 screening and dose–response (b–c, 2.5× potency), and primary geriatric human RPE-SCs validation (d–e, 713× potency for ripasudil and emergence of KL001).</span>
         <span class="fig-actions">
-          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-nature4-en').src, 'Nature 2026 Fig. 4')">Zoom</button>
+          <button type="button" class="btn" onclick="openLightbox(document.getElementById('fig-n4-en').src, 'Nature 2026 Fig. 4')">Zoom</button>
         </span>
       </figcaption>
     </figure>
 
-    <div class="callout callout-takeaway">
-      <div class="callout-kicker">Takeaway for AI4Bio &amp; Cell-Therapy Agents · 04 · Direct Transfer to Flow Cytometry &amp; Omics</div>
-      <p>
-        Multicolor flow cytometry (CAR expression, degranulation, activation/exhaustion markers) and differential expression analysis are recurring bottlenecks in cell-therapy labs. Finch's <mark class="hl">Code → PNG Plot → VLM Control-Well Inspection → In-Place Patch</mark> loop combined with multi-trajectory consensus transfers cleanly into automated immune-phenotyping and perturbation-omics pipelines.
-      </p>
-    </div>
-
-    <div class="callout callout-pitfall">
-      <div class="callout-kicker">Empirical Caveats · Hardcoded Modality Prompts &amp; Baseline Scope</div>
-      <p>
-        Two limits matter when assessing generality: (1) <code>robin/prompts.py</code> hardcodes channel names (<code>Alexa Fluor 647</code>) and R packages (<code>flowMeans</code>), and raw RNA-seq alignment remains manual—so migrating to multicolor immune flow or scRNA-seq requires parameterized modality templates; (2) on BixBench (170 questions), Finch scores <strong>22.8%</strong> (47.9% statistics, 15.3% multistep bioinformatics) against a <strong>no-tool text-only Sonnet 3.7 baseline (1.6%)</strong>, confirming tool access beats blind answering rather than isolating Finch's harness gain over an equally equipped generic code sandbox.
-      </p>
-    </div>
+    <p>
+      Two empirical caveats are worth keeping in mind for Finch. In <code>robin/prompts.py</code>, flow-cytometry channels (<code>Alexa Fluor 647</code>) and R packages (<code>flowMeans</code>) are hardcoded, and raw RNA-seq alignment remains manual—so migrating to multicolor immune flow or scRNA-seq requires parameterized templates. On BixBench (170 questions), Finch reaches 22.8% overall (47.9% statistics, 15.3% multistep bioinformatics) against a no-tool text-only Sonnet 3.7 baseline (1.6%), which proves tool execution beats blind answering rather than isolating Finch's harness gain over an equally equipped generic code sandbox.
+    </p>
   </section>
 
-  <!-- ==================== 4. Adoption Matrix & Limits ==================== -->
-  <section id="sec-adopt-en">
-    <h2>4. Adoption Matrix &amp; Boundaries for AI4Bio and Cell Therapy</h2>
+  <!-- ==================== 5. What Transfers to AI4Bio & Cell Therapy ==================== -->
+  <section id="sec-takeaway-en">
+    <h2>5. What Transfers to AI4Bio &amp; Cell Therapy—and Where It Stops</h2>
 
     <p>
-      Stepping back, Robin excels when three prerequisites hold simultaneously: <strong>(1) combinatorial clues already exist across public literature</strong>, <strong>(2) a fast, inexpensive, quantitative in vitro assay can close the loop in days or weeks</strong>, and <strong>(3) wet-lab outputs are standard flow or omics files</strong>. For teams building AI4Bio literature memory or cell-therapy scientific agents, the table below separates what to adopt now, what to upgrade first, and where not to force-fit this paradigm.
+      Abstracting away dAMD, Robin fits problems where three conditions hold together: combinatorial clues already exist across public literature, a cheap and fast quantitative in vitro assay can close the loop in days or weeks, and wet-lab outputs are standard flow or omics files. Translating these lessons into our own biomedical literature-memory and cell-therapy systems splits cleanly as follows:
     </p>
 
     <div class="tbl-wrap">
       <div class="tbl-bar">
-        <span>Table 1 · Three-Tier Adoption Matrix for AI4Bio &amp; Cell-Therapy Agent Stacks</span>
-        <button type="button" class="btn" onclick="copyTable('tbl-adopt-en', this)">Copy Table</button>
+        <span>Table 1 · Robin Mechanisms and Reuse Assessment for AI4Bio &amp; Cell Therapy</span>
+        <button type="button" class="btn" onclick="copyTable('tbl-en-1', this)">Copy Table</button>
       </div>
-      <table id="tbl-adopt-en">
+      <table id="tbl-en-1">
         <thead>
           <tr>
-            <th style="width:118px;">Action Tier</th>
-            <th style="width:185px;">Robin Mechanism</th>
-            <th>Reuse Value, Required Upgrade, or Boundary</th>
+            <th style="width:190px;">Robin Mechanism</th>
+            <th style="width:115px;">Verdict</th>
+            <th>Practical Transfer Notes &amp; Gaps</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">Adopt Now</span></td>
-            <td><strong>Fixed top flow + local autonomy</strong></td>
-            <td>Encode predictable macro research steps deterministically; concentrate agent autonomy inside literature retrieval and sandboxed coding.</td>
+          <tr class="row-focus">
+            <td><strong>Fixed 4-step top flow + local autonomy</strong></td>
+            <td>Adopt directly</td>
+            <td>Keep macro research stages deterministic; confine open planning to retrieval and sandboxed coding.</td>
           </tr>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">Adopt Now</span></td>
-            <td><strong>Two-speed RAG + independent audit</strong></td>
-            <td>Pair cheap broad recall (Crow) with per-candidate primary-source re-search (Falcon) across full text, ClinicalTrials, and Open Targets to reset hallucination to 0%.</td>
+          <tr class="row-focus">
+            <td><strong>Two-speed RAG + independent re-search</strong></td>
+            <td>Adopt directly</td>
+            <td>Cheap wide recall followed by per-candidate primary-source auditing is a low-cost firewall against hallucinated citations.</td>
           </tr>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">Adopt Now</span></td>
-            <td><strong>Page anchors + source quality tags</strong></td>
-            <td>Index full-text PDFs at page granularity, run RCS contextual summarization, attach citation/journal quality tiers, and save transparent local logs.</td>
+          <tr class="row-focus">
+            <td><strong>Page indexing + source quality tags</strong></td>
+            <td>Adopt directly</td>
+            <td>Index full-text PDFs by page and attach citation/journal tiers; rebuild openly on Europe PMC, Semantic Scholar, ClinicalTrials.gov, and Open Targets.</td>
           </tr>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">Adopt Now</span></td>
+          <tr class="row-focus">
             <td><strong>Zero-training rubric + sparse BTL</strong></td>
-            <td>Distill an auditable judge rubric from small expert pairwise sets and aggregate ≤300 matches via BTL; <strong>add 50% random A/B swap on reuse</strong>.</td>
+            <td>Adopt directly</td>
+            <td>Distill a readable rubric from small expert pairwise sets; add 50% random A/B slot swap on reuse.</td>
           </tr>
-          <tr class="row-hl">
-            <td><span class="tier-badge tier-adopt">Adopt Now</span></td>
-            <td><strong>Vision-in-the-loop + 8× consensus</strong></td>
-            <td>Feed diagnostic PNGs back to a VLM for control-well gating checks and merge parallel trajectories via meta-analysis.</td>
-          </tr>
-          <tr>
-            <td><span class="tier-badge tier-adapt">Upgrade First</span></td>
-            <td><strong>Prose summaries vs. structured evidence</strong></td>
-            <td>For cell therapy, upgrade prose summaries to per-readout structured records: separate surrogate markers from direct killing, preserve contradictory/negative results, block mouse-to-human extrapolation, and deduplicate shared NCT/GSE cohorts.</td>
+          <tr class="row-focus">
+            <td><strong>PNG visual feedback + 8× consensus</strong></td>
+            <td>Adopt directly</td>
+            <td>Directly useful for NK / T-cell flow phenotyping and omics analysis once hardcoded channel prompts are parameterized.</td>
           </tr>
           <tr>
-            <td><span class="tier-badge tier-adapt">Upgrade First</span></td>
+            <td><strong>Prose-level literature summaries</strong></td>
+            <td>Upgrade first</td>
+            <td>Cell therapy needs per-readout structured records separating surrogate markers from direct killing, preserving opposite/negative findings, blocking mouse-to-human extrapolation, and deduplicating NCT/GSE cohorts.</td>
+          </tr>
+          <tr>
             <td><strong>Single Assay-First lock-in</strong></td>
-            <td>Replace single-assay lock-in with a tiered validation ladder (in vitro function → stress co-culture → organoid/in vivo persistence &amp; safety gate).</td>
+            <td>Upgrade first</td>
+            <td>Because in vivo persistence and toxicity diverge from fast cell-line readouts, replace single-assay lock-in with a tiered validation ladder.</td>
           </tr>
           <tr>
-            <td><span class="tier-badge tier-adapt">Upgrade First</span></td>
-            <td><strong>Hardcoded Finch modality prompts</strong></td>
-            <td>Extract hardcoded fluorescence channels and R packages into parameterized modality templates and add upstream preprocessing/QC for scRNA-seq.</td>
-          </tr>
-          <tr>
-            <td><span class="tier-badge tier-stop">Do Not Force</span></td>
-            <td><strong>De novo engineering &amp; in vivo-only tasks</strong></td>
-            <td>Robin restricts proposals to commercially available single agents; it does not cover de novo molecule/CAR design, complex combinations, or assays lacking fast in vitro surrogates.</td>
+            <td><strong>Commercially available single agents only</strong></td>
+            <td>Clear boundary</td>
+            <td>Does not cover de novo molecule or CAR/TCR design, complex combinations, or workflows anchored on private non-standard assays.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <p>
+      Taken as a whole, Robin's value is not emergent multi-agent magic—it is showing how far a disciplined combination of deterministic orchestration, two-stage primary-source verification, zero-training preference ranking, and vision-assisted bioinformatics can go when paired with a fast in vitro readout. Seeing both those five reusable building blocks and the exact points where cell-therapy biology breaks the assumptions is what makes the paper genuinely useful to study.
+    </p>
+
     <div class="tbl-wrap">
       <div class="tbl-bar">
-        <span>Table 2 · Paper Run Configuration vs. Open-Source Defaults</span>
-        <button type="button" class="btn" onclick="copyTable('tbl-cfg-en', this)">Copy Table</button>
+        <span>Table 2 · Reference: Paper Run vs. Open-Source Defaults</span>
+        <button type="button" class="btn" onclick="copyTable('tbl-en-2', this)">Copy Table</button>
       </div>
-      <table id="tbl-cfg-en">
+      <table id="tbl-en-2">
         <thead>
           <tr>
-            <th style="width:125px;">Dimension</th>
-            <th style="width:165px;">Component / Param</th>
+            <th style="width:140px;">Setting</th>
             <th>Paper Run (<code>robin_full.ipynb</code>)</th>
             <th>Open-Source Default (<code>configuration.py</code>)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Scale</strong></td>
             <td>Queries / Assays / Drugs</td>
             <td><code>num_queries=5</code> (10 for drugs), <code>num_assays=10</code>, <code>num_candidates=30</code></td>
             <td>3 / 3 / 5</td>
           </tr>
           <tr>
-            <td><strong>Models</strong></td>
-            <td>Planner / Judge / Distill</td>
+            <td>Models</td>
             <td><code>o4-mini</code> drafting; <code>Claude 3.7 Sonnet</code> judge &amp; Finch; <code>Gemini 2.5 Pro</code> offline distill</td>
             <td>Reuses single <code>llm_client</code> unless overridden</td>
           </tr>
           <tr>
-            <td><strong>Ranking</strong></td>
-            <td>Matches &amp; BTL prior</td>
+            <td>BTL Tournament</td>
             <td>45 full assay pairs; 300 sampled drug pairs (of 435); <code>alpha=0.1</code></td>
             <td>Cap 300 pairs, <code>seed=621</code>, concurrency 100</td>
           </tr>
           <tr>
-            <td><strong>Finch</strong></td>
-            <td>Trajectories &amp; budget</td>
-            <td><strong>8</strong> parallel trajectories + <strong>1</strong> consensus; <code>max_steps=30</code>, 15 min timeout</td>
+            <td>Finch Budget</td>
+            <td>8 independent trajectories + 1 consensus; <code>max_steps=30</code>, 15 min timeout</td>
             <td><code>PARALLEL_ANALYSIS=5</code> + 1 consensus</td>
           </tr>
           <tr>
-            <td><strong>Cost / Speed</strong></td>
-            <td>Papers &amp; API estimate</td>
-            <td>~551 papers / 30 min, &lt;2 h cognitive loop; ~$10.76 (45 Crow + 30 Falcon)</td>
-            <td>Excludes Finch, text-only <code>o4-mini</code>, and wet-lab cost</td>
+            <td>Scale &amp; Cost</td>
+            <td>~551 papers / ~30 min, &lt;2 h cognitive loop; ~$10.76 (45 Crow + 30 Falcon)</td>
+            <td>Excludes Finch, text-only <code>o4-mini</code>, and wet-lab costs</td>
           </tr>
         </tbody>
       </table>
     </div>
-
-    <div class="callout callout-note">
-      <div class="callout-kicker">Bottom Line</div>
-      <p>
-        Robin's real scientific contribution is not a new foundation model—it is decomposing open-ended scientific discovery into an <strong>auditable, experimentally bounded, lab-in-the-loop evidence synthesis system</strong>. Knowing both which five modules to borrow immediately and where the paradigm stops is what makes the paper genuinely actionable.
-      </p>
-    </div>
   </section>
 
-  <!-- ==================== 5. References ==================== -->
+  <!-- ==================== References ==================== -->
   <section id="sec-refs-en">
-    <h2>5. References &amp; Code Links</h2>
+    <h2>References</h2>
     <ul>
-      <li>Ghareeb, A. E., Chang, B., Mitchener, L., et al. (2026). <a href="https://www.nature.com/articles/s41586-026-10652-y" target="_blank" rel="noopener">A multi-agent system for automating scientific discovery</a>. <em>Nature</em>, 655, 497–505. DOI: <code>10.1038/s41586-026-10652-y</code> (including the open Peer Review File V0–V2).</li>
-      <li>Open-source repositories: <a href="https://github.com/Future-House/robin" target="_blank" rel="noopener">Future-House/robin</a>; <a href="https://github.com/Future-House/paper-qa" target="_blank" rel="noopener">Future-House/paper-qa</a>; <a href="https://github.com/Future-House/finch" target="_blank" rel="noopener">Future-House/finch</a>.</li>
+      <li>Ghareeb, A. E., Chang, B., Mitchener, L., et al. (2026). <a href="https://www.nature.com/articles/s41586-026-10652-y" target="_blank" rel="noopener">A multi-agent system for automating scientific discovery</a>. <em>Nature</em>, 655, 497–505. DOI: <code>10.1038/s41586-026-10652-y</code> (including Peer Review File V0–V2).</li>
+      <li>Open-source repositories: <a href="https://github.com/Future-House/robin" target="_blank" rel="noopener">Future-House/robin</a>, <a href="https://github.com/Future-House/paper-qa" target="_blank" rel="noopener">Future-House/paper-qa</a>, <a href="https://github.com/Future-House/finch" target="_blank" rel="noopener">Future-House/finch</a>.</li>
       <li>Skarlinski, M. D., Cox, S., Laurent, J. M., et al. (2024). <a href="https://arxiv.org/abs/2409.13740" target="_blank" rel="noopener">Language agents achieve superhuman synthesis of scientific knowledge</a> (PaperQA2).</li>
-      <li>Maystre, L., &amp; Grossglauser, M. (2015). Fast and accurate inference of Plackett–Luce models (ILSR / <code>choix</code>). <em>NeurIPS 2015</em>.</li>
-      <li><em>Figure attribution</em>: Figures 2 and 5 are reproduced unmodified from Ghareeb et al., <em>Nature</em> (2026) under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Figures 1, 3, and 4 are original vector diagrams created for this post.</li>
+      <li>Maystre, L., &amp; Grossglauser, M. (2015). Fast and accurate inference of Plackett–Luce models. <em>NeurIPS 2015</em>.</li>
+      <li><em>Figure attribution</em>: Figures 1–4 are reproduced unmodified from Ghareeb et al., <em>Nature</em> (2026) under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>.</li>
     </ul>
   </section>
 </div>
@@ -1697,7 +1194,7 @@ relevant scientific information that may help with assay development.</pre>
     </section>
   </div>
 
-  <!-- Fullscreen Lightbox -->
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightbox-img" src="" alt="" />
   </div>
@@ -1707,8 +1204,8 @@ relevant scientific information that may help with assay development.</pre>
     onload="renderMathInElement(document.getElementById('blog-article'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
   <script>
     var TARGET_FILE = "/Users/xintinghu/Library/CloudStorage/OneDrive-个人/Onedrive_NTU/code/JoyHuYY1412.github.io/blog/robin-scientific-discovery-agent/index.html";
-    var TITLE_ZH = "拆解 Robin（Nature 2026）：半自主科研智能体的工程取舍与迁移清单 | Xinting Hu | USTC";
-    var TITLE_EN = "Dissecting Robin (Nature 2026): Scientific Agent Trade-Offs & AI4Bio Takeaways | Xinting Hu | USTC";
+    var TITLE_ZH = "精读 Robin（Nature 2026）：剥离包装之后，这套科研智能体真正做对了什么 | Xinting Hu | USTC";
+    var TITLE_EN = "Reading Robin (Nature 2026): What Actually Works Beneath the AI Scientist Framing | Xinting Hu | USTC";
 
     function syncLangUI(lang) {
       var bZh = document.getElementById("btn-zh");
@@ -1731,39 +1228,6 @@ relevant scientific information that may help with assay development.</pre>
         window.history.replaceState({}, "", url.toString());
       } catch (e) {}
     }
-
-    function switchTab(group, idx, btn) {
-      var box = document.querySelector('.round-tabs[data-tabgroup="' + group + '"]');
-      if (!box) return;
-      var btns = box.querySelectorAll(".round-tab-btn");
-      var panels = box.querySelectorAll(".round-panel");
-      btns.forEach(function(b, i) { b.classList.toggle("active", i === idx); });
-      panels.forEach(function(p, i) { p.classList.toggle("active", i === idx); });
-    }
-
-    function updateProgressAndToc() {
-      var doc = document.documentElement;
-      var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      var pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
-      var bar = document.getElementById("read-progress");
-      if (bar) bar.style.width = pct.toFixed(1) + "%";
-
-      var lang = doc.getAttribute("data-lang") || "zh";
-      var activeWrap = document.querySelector(".lang-" + lang);
-      if (!activeWrap) return;
-      var secs = activeWrap.querySelectorAll("section[id]");
-      var currentId = "";
-      secs.forEach(function(s) {
-        var rect = s.getBoundingClientRect();
-        if (rect.top <= 120) currentId = s.id;
-      });
-      document.querySelectorAll(".toc-list.lang-" + lang + " a").forEach(function(a) {
-        a.classList.toggle("active-toc", a.getAttribute("href") === "#" + currentId);
-      });
-    }
-
-    window.addEventListener("scroll", updateProgressAndToc, { passive: true });
-    window.addEventListener("load", updateProgressAndToc);
 
     (function() {
       var cur = document.documentElement.getAttribute("data-lang") || "zh";
