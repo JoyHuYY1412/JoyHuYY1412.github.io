@@ -112,17 +112,17 @@ permalink: /blog/
   </div>
 
   <div class="blog-entry-title b-zh">
-    <a href="./robin-scientific-discovery-agent/?lang=zh">精读 Robin（Nature 2026）：剥离包装之后，这套科研智能体真正做对了什么</a>
+    <a href="./robin-scientific-discovery-agent/?lang=zh">Robin（Nature 2026）：面向早期药物重定位的半自主多智能体系统技术拆解</a>
   </div>
   <div class="blog-entry-title b-en">
-    <a href="./robin-scientific-discovery-agent/?lang=en">Reading Robin (Nature 2026): What Actually Works Beneath the "AI Scientist" Framing</a>
+    <a href="./robin-scientific-discovery-agent/?lang=en">Robin (Nature 2026): Technical Breakdown of a Semi-Autonomous Multi-Agent System for Drug Repurposing</a>
   </div>
 
   <div class="blog-entry-desc b-zh">
-    对照 Nature 原文、Methods、公开审稿档案与 Future-House/robin 源码，梳理 Robin 的顶层固定编排、PaperQA2 双速检索纠错、零微调专家蒸馏 BTL 排序与 Finch 视觉闭环多轨迹分析，并讨论哪些设计值得迁移到 AI4Bio 文献记忆与细胞治疗系统，以及这套范式的真实边界。
+    基于 Nature 正文、Methods、公开审稿档案与 Future-House/robin 源码，按系统层级、PaperQA2 双速检索纠错、Assay-First 与零微调 BTL 排序、Finch 视觉闭环多轨迹分析四个层次拆解其技术机制、量化消融结果与面向 AI4Bio 及细胞治疗系统的迁移边界。
   </div>
   <div class="blog-entry-desc b-en">
-    A code-grounded reading note on Ghareeb et al. (Nature 2026), unpacking Robin's deterministic top-level loop, two-speed PaperQA2 error buffering, zero-training BTL rubric distillation, and Finch's visual-feedback consensus—and examining what transfers to AI4Bio and cell-therapy systems.
+    A structured technical breakdown of Ghareeb et al. (Nature 2026) and Future-House/robin across system hierarchy, two-speed PaperQA2 error buffering, Assay-First decoupling with zero-training BTL ranking, Finch visual-feedback consensus, and transfer boundaries for AI4Bio and cell-therapy systems.
   </div>
 
   <div class="blog-links">
